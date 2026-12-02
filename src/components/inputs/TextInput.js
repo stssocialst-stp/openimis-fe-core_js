@@ -27,13 +27,14 @@ const styles = (theme) => ({
   },
   disabledStateVisibilityBoost: {
     "& .Mui-disabled": {
-      color: '#5E5B50',
+      color: theme.palette.text.primary,
+      WebkitTextFillColor: theme.palette.text.primary,
     },
     "& .MuiInput-underline:before": {
-      borderBottom: `1px dotted #5E5B50`,
+      borderBottom: `1px dotted ${theme.palette.text.primary}`,
     },
     "& .MuiFormLabel-root.Mui-disabled": {
-      color: "#181716",
+      color: theme.palette.text.primary,
     }
   },
 });

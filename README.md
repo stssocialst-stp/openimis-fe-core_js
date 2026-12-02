@@ -208,7 +208,7 @@ None
 - `LoginPage.showMPassProvider`: redirects users to the saml login page, facilitating access to mPass-protected resources
 - `secondCalendarType`: type of secondary calendar picker (if enabled), default "nepali"
 - `secondCalendarLocale`: locale for secondary calendar picker (if enabled), default "nepali_en",
-- `Input.disabledVisibilityBoost`: This setting enhances the visibility of disabled input fields (e.g., text/number inputs, date pickers). When set to **true**, the label color changes to `#181716`, and the input value color to `#5E5B50`. The default is **false**.
+- `Input.disabledVisibilityBoost`: Enhances the visibility of disabled input fields (e.g., text/number inputs and date pickers) by using the theme's primary text color and a dotted underline. The default is **true**.
 - `limitMutationLogsQuery`: This config to enalble or disable fetchMutationLogs query mutation in core,
 
 ## Main Menu and Submenu Configuration
