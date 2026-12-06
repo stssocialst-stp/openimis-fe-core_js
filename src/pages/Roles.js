@@ -314,7 +314,7 @@ class Roles extends Component {
         <div className={classes.page}>
           <Helmet title={formatMessage(this.props.intl, "core", "roleManagement.label")} />
           <Searcher
-            quickSearch={{ filterKey: "name", placeholder: "Pesquisar por nome..." }}
+            quickSearch={{ filterKey: "name_Icontains", placeholder: "Pesquisar por nome..." }}
             persistFilters
             searcherKey="core_roles"
             module="core"
