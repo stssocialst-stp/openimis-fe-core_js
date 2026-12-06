@@ -130,6 +130,8 @@ import EmptyState from "./components/generics/EmptyState";
 import ErrorState from "./components/generics/ErrorState";
 import TableSkeleton from "./components/generics/TableSkeleton";
 import PageBreadcrumbs from "./components/generics/PageBreadcrumbs";
+import PageHeader from "./components/generics/PageHeader";
+import StatusBadge from "./components/generics/StatusBadge";
 import GlobalSearchDialog from "./components/dialogs/GlobalSearchDialog";
 import { usePublicPageLanguage } from "./helpers/PublicPageLanguageContext";
 import { validatePassword } from "./helpers/passwordValidator";
@@ -352,6 +354,8 @@ export {
   ErrorState,
   TableSkeleton,
   PageBreadcrumbs,
+  PageHeader,
+  StatusBadge,
   GlobalSearchDialog,
   InfoButton,
   usePublicPageLanguage,
