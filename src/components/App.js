@@ -25,6 +25,7 @@ import PermissionCheck from "./PermissionCheck";
 import PublishedComponent from "./generics/PublishedComponent";
 import PublicPageMiddleware from "./PublicPageMiddleware";
 import { ToastProvider } from "../helpers/ToastContext";
+import { ConfirmProvider } from "../helpers/ConfirmContext";
 import { PublicPageLanguageProvider } from "../helpers/PublicPageLanguageContext";
 import { getCookie } from "../helpers/cookies";
 
@@ -146,6 +147,7 @@ const App = (props) => {
         <PublicPageLanguageProvider>
           <IntlProvider locale={locale} messages={allMessages}>
             <ToastProvider>
+              <ConfirmProvider>
               <AlertDialog />
               <ConfirmDialog confirm={confirm} onConfirm={clearConfirm} />
               {economicUnitConfig ? (
@@ -213,6 +215,7 @@ const App = (props) => {
                   </Switch>
                 </BrowserRouter>
               </div>
+              </ConfirmProvider>
             </ToastProvider>
           </IntlProvider>
         </PublicPageLanguageProvider>

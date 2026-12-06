@@ -72,8 +72,14 @@ class Form extends Component {
       contributedPanelsKey = null,
       additionalTooltips = null,
       enableActionButtons = false,
+      validationErrors = null,
       ...others
     } = this.props;
+    const errorEntries = Array.isArray(validationErrors)
+      ? validationErrors.map((msg, idx) => [idx, msg])
+      : validationErrors && typeof validationErrors === "object"
+      ? Object.entries(validationErrors).filter(([, msg]) => Boolean(msg))
+      : [];
 
     const defaultTooltips = [
       {
@@ -178,6 +184,7 @@ class Form extends Component {
                       <HeadPanel
                         edited={this.props.edited}
                         edited_id={this.props.edited_id}
+                        validationErrors={validationErrors}
                         {...others}
                         onEditedChanged={this.onEditedChanged}
                       />
@@ -190,6 +197,29 @@ class Form extends Component {
               </Paper>
             </Grid>
           </Grid>
+          {errorEntries.length > 0 && (
+            <Grid item xs={12} style={{ marginBottom: 12 }}>
+              <Paper
+                role="alert"
+                style={{
+                  padding: "12px 16px",
+                  borderLeft: "4px solid #d32f2f",
+                  backgroundColor: "#fdecea",
+                }}
+              >
+                <Typography variant="subtitle2" style={{ color: "#b71c1c", fontWeight: 600 }}>
+                  Corrija os seguintes erros antes de guardar:
+                </Typography>
+                <ul style={{ margin: "4px 0 0 18px", padding: 0, color: "#b71c1c" }}>
+                  {errorEntries.map(([field, msg]) => (
+                    <li key={field}>
+                      <Typography variant="body2">{msg}</Typography>
+                    </li>
+                  ))}
+                </ul>
+              </Paper>
+            </Grid>
+          )}
           {!!Panels &&
             Panels.map((P, idx) => (
               <Grid key={`form_panel_${idx}`} item xs={12}>
@@ -197,6 +227,7 @@ class Form extends Component {
                   {...others}
                   edited={this.props.edited}
                   edited_id={this.props.edited_id}
+                  validationErrors={validationErrors}
                   save={this.save}
                   isSaving={this.state.saving}
                   canSave={this.props.canSave}

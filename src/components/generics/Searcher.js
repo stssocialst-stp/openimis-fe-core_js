@@ -22,6 +22,11 @@ import { DEFAULT } from "../../constants";
 import { formatSorter, sort } from "../../helpers/api";
 import { formatMessage } from "../../helpers/i18n";
 import withModulesManager from "../../helpers/modules";
+import {
+  loadPersistedFilters,
+  savePersistedFilters,
+  clearPersistedFilters,
+} from "../../helpers/filterPersistence";
 import Contributions from "./Contributions";
 import FormattedMessage from "./FormattedMessage";
 import ProgressOrError from "./ProgressOrError";
@@ -247,7 +252,11 @@ class Searcher extends Component {
   }
   componentDidMount() {
     const cacheKey = this._getCacheKey();
-    var filters = this.props.filtersCache[cacheKey] || this.props.defaultFilters || {};
+    const persistKey = this.props.searcherKey || cacheKey;
+    const baseFilters = this.props.filtersCache[cacheKey] || this.props.defaultFilters || {};
+    const filters = this.props.persistFilters
+      ? loadPersistedFilters(persistKey, baseFilters, this.props.persistFiltersInUrl)
+      : baseFilters;
     this.setState(
       (state, props) => ({
         filters,
@@ -260,6 +269,16 @@ class Searcher extends Component {
         }
       }
     );
+  }
+
+  componentDidUpdate(prevProps) {
+    if (
+      this.props.refetchOnMutation &&
+      prevProps.mutationStatus !== this.props.mutationStatus &&
+      this.props.mutationStatus === "SUCCEEDED"
+    ) {
+      this.props.fetch(this.filtersToQueryParams());
+    }
   }
 
   componentWillUnmount() {
@@ -302,6 +321,10 @@ class Searcher extends Component {
   };
 
   resetFilters = () => {
+    if (this.props.persistFilters) {
+      const persistKey = this.props.searcherKey || this._getCacheKey();
+      clearPersistedFilters(persistKey, this.props.persistFiltersInUrl);
+    }
     this.setState(
       (state, props) => ({
         filters: { ...this.props.defaultFilters },
@@ -325,6 +348,10 @@ class Searcher extends Component {
 
   _cacheAndApply = () => {
     var filters = this.filtersToQueryParams();
+    if (this.props.persistFilters) {
+      const persistKey = this.props.searcherKey || this._getCacheKey();
+      savePersistedFilters(persistKey, this.state.filters, this.props.persistFiltersInUrl);
+    }
     if (!!this.props.cacheFiltersKey) {
       const cacheKey = this._getCacheKey();
       this.props.cacheFilters(cacheKey, this.state.filters);
@@ -528,7 +555,14 @@ class Searcher extends Component {
       displayClearAllColsButton,
       infoButtonContent = '',
       searcherActionsPosition = 'top-right',
+      quickSearch = null,
+      primaryFilters = null,
+      advancedFilters = null,
+      showActiveChips = true,
+      filterLabels = {},
+      valueFormatters = {},
     } = this.props;
+    const totalCount = itemsPageInfo && typeof itemsPageInfo.totalCount === "number" ? itemsPageInfo.totalCount : null;
     return (
       <Fragment>
         {!!FilterPane && (
@@ -557,6 +591,12 @@ class Searcher extends Component {
             appliedFiltersRowStructure={appliedFiltersRowStructure}
             setAppliedFiltersRowStructure={setAppliedFiltersRowStructure}
             applyNumberCircle={applyNumberCircle}
+            quickSearch={quickSearch}
+            primaryFilters={primaryFilters}
+            advancedFilters={advancedFilters}
+            showActiveChips={showActiveChips}
+            filterLabels={filterLabels}
+            valueFormatters={valueFormatters}
           />
         )}
         {!!contributionKey && <Contributions contributionKey={contributionKey} />}
@@ -576,7 +616,23 @@ class Searcher extends Component {
                     <div className={classes.infoSection}>
                       {infoButtonContent && <InfoButton content={infoButtonContent} />}
                       <Grid item>
-                        {!fetchingItems ? tableTitle : formatMessage(intl, "core", "table.resultsLoading")}
+                        {!fetchingItems ? (
+                          <span>
+                            {tableTitle}
+                            {totalCount !== null && (
+                              <Typography
+                                component="span"
+                                variant="body2"
+                                color="textSecondary"
+                                style={{ marginLeft: 8 }}
+                              >
+                                ({totalCount.toLocaleString()} {totalCount === 1 ? "resultado" : "resultados"})
+                              </Typography>
+                            )}
+                          </span>
+                        ) : (
+                          formatMessage(intl, "core", "table.resultsLoading")
+                        )}
                       </Grid>
                     </div>
                   </Grid>

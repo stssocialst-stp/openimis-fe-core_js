@@ -1,19 +1,41 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import {
+  Button,
+  Typography,
+  MenuList,
+  MenuItem,
+  ListItemIcon,
+  Popper,
+  Paper,
+  Grow,
+  ClickAwayListener,
+} from "@material-ui/core";
+import { Public as Globe, ExpandMore, Check as CheckIcon } from "@material-ui/icons";
 
-import { Button, Typography, MenuList, MenuItem, Popper, Paper, Grow, ClickAwayListener } from "@material-ui/core";
-import { Public as Globe, ExpandMore } from "@material-ui/icons";
-
-import { SelectDialog } from "@stssocialst-stp/fe-core";
 import { changeUserLanguage, fetchLanguages } from "../actions";
-import { getLanguageNameByCode } from "../helpers/utils";
+import { useToast } from "../helpers/ToastContext";
 
-const LanguageQuickPicker = () => {
+const NATIVE_NAMES = {
+  pt: "Português",
+  "pt-ST": "Português",
+  en: "English",
+  fr: "Français",
+};
+
+const DEFAULT_FALLBACK_LANGUAGES = [
+  { code: "pt", name: "Português" },
+  { code: "en", name: "English" },
+  { code: "fr", name: "Français" },
+];
+
+const getNativeName = (code, fallbackName) => NATIVE_NAMES[code] || fallbackName || code;
+
+const LanguageQuickPicker = ({ publicMode = false, publicLanguage, onPublicLanguageChange }) => {
   const dispatch = useDispatch();
+  const { showSuccess, showError } = useToast();
   const anchorRef = useRef(null);
   const [open, setOpen] = useState(false);
-  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
-  const [chosenLanguage, setChosenLanguage] = useState(null);
 
   const {
     user,
@@ -21,15 +43,29 @@ const LanguageQuickPicker = () => {
     fetchingLanguages,
     fetchedLanguages,
   } = useSelector((state) => state.core);
-  const userLanguage = user.i_user.language;
+
+  const userLanguage = publicMode
+    ? publicLanguage || "pt"
+    : user?.i_user?.language || "pt";
 
   useEffect(() => {
-    if (!fetchingLanguages && !fetchedLanguages) {
+    if (!publicMode && !fetchingLanguages && !fetchedLanguages) {
       dispatch(fetchLanguages());
     }
-  }, [dispatch, fetchingLanguages, fetchedLanguages]);
+  }, [dispatch, publicMode, fetchingLanguages, fetchedLanguages]);
 
-  const memoizedAvailableLanguages = useMemo(() => availableLanguages, [availableLanguages]);
+  useEffect(() => {
+    if (typeof document !== "undefined" && userLanguage) {
+      document.documentElement.lang = userLanguage;
+    }
+  }, [userLanguage]);
+
+  const languagesList = useMemo(() => {
+    if (Array.isArray(availableLanguages) && availableLanguages.length >= 2) {
+      return availableLanguages;
+    }
+    return DEFAULT_FALLBACK_LANGUAGES;
+  }, [availableLanguages]);
 
   const handleToggle = () => setOpen((prevOpen) => !prevOpen);
 
@@ -40,10 +76,31 @@ const LanguageQuickPicker = () => {
     setOpen(false);
   };
 
-  const handleMenuItemClick = (lang) => {
+  const handleMenuItemClick = async (code, name) => {
     setOpen(false);
-    setShowConfirmDialog(true);
-    setChosenLanguage(lang);
+    if (code === userLanguage) return;
+
+    const nativeName = getNativeName(code, name);
+
+    if (publicMode) {
+      if (typeof document !== "undefined") {
+        document.cookie = `publicPageLanguage=${encodeURIComponent(code)}; path=/; max-age=31536000`;
+        document.documentElement.lang = code;
+      }
+      if (onPublicLanguageChange) onPublicLanguageChange(code);
+      showSuccess(`Idioma alterado para ${nativeName}`);
+      return;
+    }
+
+    try {
+      await dispatch(changeUserLanguage(code, "Change User Language"));
+      if (typeof document !== "undefined") {
+        document.documentElement.lang = code;
+      }
+      showSuccess(`Idioma alterado para ${nativeName}`);
+    } catch (error) {
+      showError("Não foi possível alterar o idioma.");
+    }
   };
 
   const handleListKeyDown = (event) => {
@@ -55,73 +112,55 @@ const LanguageQuickPicker = () => {
 
   const prevOpen = useRef(open);
   useEffect(() => {
-    if (prevOpen.current === true && open === false) {
+    if (prevOpen.current === true && open === false && anchorRef.current) {
       anchorRef.current.focus();
     }
     prevOpen.current = open;
   }, [open]);
 
-  const onDialogConfirm = () => {
-    try {
-      dispatch(changeUserLanguage(chosenLanguage, "Change User Language"));
-      window.location.reload();
-    } catch (error) {
-      throw new Error(`[LANGUAGE_QUICK_PICKER]: Error occurred. ${error}`);
-    } finally {
-      setShowConfirmDialog(false);
-    }
-  };
-
-  const onDialogClose = () => setShowConfirmDialog(false);
-
-  const renderMenuItems = () =>
-    memoizedAvailableLanguages
-      .filter(({ code }) => code !== userLanguage)
-      .map(({ name, code }) => (
-        <MenuItem key={code} onClick={() => handleMenuItemClick(code)}>
-          <Typography variant="inherit" noWrap>
-            {name}
-          </Typography>
-        </MenuItem>
-      ));
+  const shortCode = (userLanguage || "pt").split("-")[0].toUpperCase();
 
   return (
     <>
-      <SelectDialog
-        confirmState={showConfirmDialog}
-        onConfirm={onDialogConfirm}
-        onClose={onDialogClose}
-        module="core"
-        confirmTitle="core.LanguageQuickPicker.dialog.title"
-        confirmMessageWithValues="core.LanguageQuickPicker.dialog.message"
-        translationVariables={{ language: getLanguageNameByCode(memoizedAvailableLanguages, chosenLanguage) }}
-        confirmationButton="core.LanguageQuickPicker.dialog.confirm"
-        rejectionButton="core.LanguageQuickPicker.dialog.cancel"
-      />
-      {availableLanguages && availableLanguages.length !== 0 && availableLanguages.length !== 1 && (
-        <Button
-          ref={anchorRef}
-          aria-controls={open ? "menu-list-grow" : undefined}
-          aria-haspopup="true"
-          color="inherit"
-          onClick={handleToggle}
-          startIcon={<Globe />}
-          endIcon={<ExpandMore />}
-          disabled={!availableLanguages.length || fetchingLanguages}
-        >
-          <Typography variant="button">{getLanguageNameByCode(memoizedAvailableLanguages, userLanguage)}</Typography>
-        </Button>
-      )}
-      <Popper open={open} anchorEl={anchorRef.current} role={undefined} transition disablePortal>
+      <Button
+        ref={anchorRef}
+        aria-label="Idioma"
+        aria-controls={open ? "language-menu-list" : undefined}
+        aria-haspopup="true"
+        color="inherit"
+        onClick={handleToggle}
+        startIcon={<Globe />}
+        endIcon={<ExpandMore />}
+        disabled={!publicMode && fetchingLanguages}
+      >
+        <Typography variant="button">{shortCode}</Typography>
+      </Button>
+      <Popper open={open} anchorEl={anchorRef.current} role={undefined} transition disablePortal style={{ zIndex: 1300 }}>
         {({ TransitionProps, placement }) => (
           <Grow
             {...TransitionProps}
             style={{ transformOrigin: placement === "bottom" ? "center top" : "center bottom" }}
           >
-            <Paper>
+            <Paper elevation={3}>
               <ClickAwayListener onClickAway={handleClose}>
-                <MenuList autoFocusItem={open} id="menu-list-grow" onKeyDown={handleListKeyDown}>
-                  {renderMenuItems()}
+                <MenuList autoFocusItem={open} id="language-menu-list" onKeyDown={handleListKeyDown}>
+                  {languagesList.map(({ name, code }) => {
+                    const isCurrent = code === userLanguage;
+                    return (
+                      <MenuItem
+                        key={code}
+                        selected={isCurrent}
+                        onClick={() => handleMenuItemClick(code, name)}
+                      >
+                        <ListItemIcon style={{ minWidth: 28 }}>
+                          {isCurrent ? <CheckIcon fontSize="small" color="primary" /> : null}
+                        </ListItemIcon>
+                        <Typography variant="inherit" noWrap>
+                          {getNativeName(code, name)}
+                        </Typography>
+                      </MenuItem>
+                    );
+                  })}
                 </MenuList>
               </ClickAwayListener>
             </Paper>

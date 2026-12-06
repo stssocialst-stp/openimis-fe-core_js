@@ -11,6 +11,7 @@ import Contributions from "./../components/generics/Contributions";
 import { baseApiUrl } from "../actions";
 import { DEFAULT, SAML_LOGIN_PATH } from "../constants";
 import ArrowBackIcon from "@material-ui/icons/ArrowBack";
+import LanguageQuickPicker from "../pickers/LanguageQuickPicker";
 
 const useStyles = makeStyles((theme) => ({
   container: {
@@ -114,6 +115,9 @@ const LoginPage = ({ logo, logoFull }) => {
         </Box>
       )}
       <div className={classes.container}>
+        <div style={{ position: "absolute", top: 16, right: 16 }}>
+          <LanguageQuickPicker publicMode />
+        </div>
         <Helmet title={formatMessage("pageTitle")} />
         <Paper className={classes.paper} elevation={2}>
           <form onSubmit={onSubmit}>
