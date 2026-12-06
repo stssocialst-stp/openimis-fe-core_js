@@ -19,6 +19,7 @@ function reducer(
     fetchingMutations: false,
     mutations: [],
     lastCompletedMutation: null,
+    publicLanguage: null,
     filtersCache: {},
     fetchingRoles: false,
     fetchedRoles: false,
@@ -474,6 +475,8 @@ function reducer(
         ...state,
         isSecondaryCalendarEnabled: action.payload.isSecondaryCalendarEnabled,
       };
+    case "CORE_SET_PUBLIC_LANGUAGE":
+      return { ...state, publicLanguage: action.payload };
     case "CORE_SET_USER_LANGUAGE":
       return {
         ...state,

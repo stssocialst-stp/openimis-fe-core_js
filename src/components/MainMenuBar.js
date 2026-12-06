@@ -1,10 +1,12 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import * as Icons from "@material-ui/icons";
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import { useModulesManager } from "../helpers/modules";
 import MainMenuContribution from "./generics/MainMenuContribution";
-import { Typography } from "@material-ui/core";
+import { Typography, InputBase } from "@material-ui/core";
+import SearchIcon from "@material-ui/icons/Search";
+import MenuSearchContext from "../helpers/MenuSearchContext";
 import { useTheme } from "@material-ui/core/styles";
 import { useIntl } from "react-intl";
 
@@ -155,14 +157,31 @@ const MainMenuBar = ({ children = null, contributionKey, reverse = false, menuVa
     return components;
   }, [contributionKey, reverse, rights, menuVariant]);
 
+  const [menuQuery, setMenuQuery] = useState("");
+  const menuSearchValue = useMemo(() => ({ query: menuQuery.trim().toLowerCase(), intl }), [menuQuery, intl]);
+  const menuSearchInput = menuVariant === "Drawer" && (
+    <div style={{ display: "flex", alignItems: "center", margin: "8px 12px", padding: "2px 8px", borderRadius: 4, background: "rgba(255,255,255,0.15)" }}>
+      <SearchIcon style={{ color: "#FFFFFF", opacity: 0.8, marginRight: 6 }} fontSize="small" />
+      <InputBase
+        value={menuQuery}
+        onChange={(e) => setMenuQuery(e.target.value)}
+        onKeyDown={(e) => e.key === "Escape" && setMenuQuery("")}
+        placeholder={intl.formatMessage({ id: "core.menu.search.placeholder", defaultMessage: "Search menu..." })}
+        inputProps={{ "aria-label": intl.formatMessage({ id: "core.menu.search.placeholder", defaultMessage: "Search menu..." }) }}
+        style={{ color: "#FFFFFF", flex: 1, fontSize: "0.875rem" }}
+      />
+    </div>
+  );
+
   if (menuVariant === "Drawer" && menuSections?.length) {
     const sections = groupMenusBySection(components, menuSections);
     return (
-      <>
+      <MenuSearchContext.Provider value={menuSearchValue}>
         {children}
+        {menuSearchInput}
         {sections.map((section, sIdx) => (
           <React.Fragment key={`section_${sIdx}`}>
-            {section.titleKey && (
+            {section.titleKey && !menuSearchValue.query && (
               <Typography
                 variant="overline"
                 style={{
@@ -182,17 +201,18 @@ const MainMenuBar = ({ children = null, contributionKey, reverse = false, menuVa
             ))}
           </React.Fragment>
         ))}
-      </>
+      </MenuSearchContext.Provider>
     );
   }
 
   return (
-    <>
+    <MenuSearchContext.Provider value={menuSearchValue}>
       {children}
+      {menuSearchInput}
       {components.map(({ component: Comp }, idx) => (
         <Comp key={`${contributionKey}_${idx}`} modulesManager={modulesManager} menuVariant={menuVariant} {...delegated} />
       ))}
-    </>
+    </MenuSearchContext.Provider>
   );
 };
 

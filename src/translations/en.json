@@ -211,5 +211,6 @@
   "core.menuSection.monitorizacao": "Monitoring",
   "core.menuSection.administracao": "Administration",
   "core.mutation.toast.success": "completed successfully",
-  "core.mutation.toast.error": "the operation failed"
+  "core.mutation.toast.error": "the operation failed",
+  "core.menu.search.placeholder": "Search menu..."
 }

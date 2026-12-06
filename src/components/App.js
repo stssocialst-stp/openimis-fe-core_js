@@ -54,6 +54,7 @@ const App = (props) => {
     error,
     confirm,
     user,
+    publicLanguage,
     messages,
     clearConfirm,
     localesManager,
@@ -89,15 +90,17 @@ const App = (props) => {
     if (user) {
       lang = localesManager.getFileNameByLang(user.language);
     } else {
-      const cookieLang = getCookie(PUBLIC_PAGE_LANGUAGE_STORAGE_KEY);
-      lang = cookieLang ? cookieLang : localesManager.getFileNameByLang(navigator.language) ?? "en";
+      const cookieLang = publicLanguage || getCookie(PUBLIC_PAGE_LANGUAGE_STORAGE_KEY);
+      lang = cookieLang
+        ? localesManager.getFileNameByLang(cookieLang) ?? cookieLang
+        : localesManager.getFileNameByLang(navigator.language) ?? "en";
     }
     var msgs = modulesManager
       .getContribs(TRANSLATION_CONTRIBUTION_KEY)
       .filter((msgs) => msgs.key === lang)
       .reduce((allmsgs, msgs) => Object.assign(allmsgs, msgs.messages), {});
     return { ...messages, ...msgs };
-  }, [user?.language, messages]);
+  }, [user?.language, publicLanguage, messages]);
 
   useEffect(() => {
     auth.initialize();
@@ -229,6 +232,7 @@ const App = (props) => {
 const mapStateToProps = (state) => ({
   rights: state.core.user?.i_user?.rights ?? [],
   user: state.core.user?.i_user,
+  publicLanguage: state.core.publicLanguage,
   error: state.core.error,
   confirm: state.core.confirm,
 });

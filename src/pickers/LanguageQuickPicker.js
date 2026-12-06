@@ -44,8 +44,13 @@ const LanguageQuickPicker = ({ publicMode = false, publicLanguage, onPublicLangu
     fetchedLanguages,
   } = useSelector((state) => state.core);
 
+  const storedPublicLanguage = useSelector((state) => state.core.publicLanguage);
+  const cookieLanguage =
+    typeof document !== "undefined"
+      ? decodeURIComponent((document.cookie.match(/(?:^|; )publicPageLanguage=([^;]*)/) || [])[1] || "")
+      : "";
   const userLanguage = publicMode
-    ? publicLanguage || "pt"
+    ? publicLanguage || storedPublicLanguage || cookieLanguage || "pt"
     : user?.i_user?.language || "pt";
 
   useEffect(() => {
@@ -87,12 +92,10 @@ const LanguageQuickPicker = ({ publicMode = false, publicLanguage, onPublicLangu
         document.cookie = `publicPageLanguage=${encodeURIComponent(code)}; path=/; max-age=31536000`;
         document.documentElement.lang = code;
       }
-      if (onPublicLanguageChange) {
-        onPublicLanguageChange(code);
-        showSuccess(`Idioma alterado para ${nativeName}`);
-      } else if (typeof window !== "undefined") {
-        window.location.reload();
-      }
+      // App.js re-computes the translations from state.core.publicLanguage: no reload needed
+      dispatch({ type: "CORE_SET_PUBLIC_LANGUAGE", payload: code });
+      if (onPublicLanguageChange) onPublicLanguageChange(code);
+      showSuccess(`Idioma alterado para ${nativeName}`);
       return;
     }
 

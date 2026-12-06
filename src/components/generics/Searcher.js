@@ -29,13 +29,13 @@ import {
 } from "../../helpers/filterPersistence";
 import Contributions from "./Contributions";
 import FormattedMessage from "./FormattedMessage";
-import ProgressOrError from "./ProgressOrError";
 import SearcherExport from "./SearcherExport";
 import SearcherPane from "./SearcherPane";
 import Table from "./Table";
 import InfoButton from "./InfoButton";
 import EmptyState from "./EmptyState";
 import TableSkeleton from "./TableSkeleton";
+import ErrorState from "./ErrorState";
 
 const styles = (theme) => ({
   root: {
@@ -626,7 +626,10 @@ class Searcher extends Component {
           )}
           <Grid container className={classes.tableContainer}>
             {errorItems ? (
-              <ProgressOrError error={errorItems} />
+              <ErrorState
+                message={typeof errorItems === "string" ? errorItems : errorItems?.message || errorItems?.detail}
+                onRetry={() => typeof this.props.fetch === "function" && this.props.fetch(this.filtersToQueryParams())}
+              />
             ) : (
               <Fragment>
                 <Grid container item alignItems="center" xs={this.isWorker ? 7 : 8} className={classes.paperHeader}>

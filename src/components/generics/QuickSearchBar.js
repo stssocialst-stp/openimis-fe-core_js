@@ -7,7 +7,7 @@ import { DEFAULT_DEBOUNCE_TIME, ENTER_KEY } from "../../constants";
 
 /**
  * Single quick-search input with search icon, clear button, debounce,
- * and `/` or `Ctrl+K` keyboard shortcut to focus.
+ * and `/` keyboard shortcut to focus (Ctrl+K opens the global search).
  */
 const QuickSearchBar = ({
   value = "",
@@ -15,6 +15,7 @@ const QuickSearchBar = ({
   onSearch,
   placeholder = "Pesquisar...",
   debounceMs = DEFAULT_DEBOUNCE_TIME,
+  enableShortcut = true,
   disabled = false,
   autoFocus = false,
   className,
@@ -49,18 +50,17 @@ const QuickSearchBar = ({
           target.tagName === "SELECT" ||
           target.isContentEditable);
 
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if (inputRef.current) inputRef.current.focus();
-      } else if (e.key === "/" && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      // Ctrl/Cmd+K is reserved for the global search dialog (AppBar)
+      if (e.key === "/" && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         if (inputRef.current) inputRef.current.focus();
       }
     };
 
+    if (!enableShortcut) return undefined;
     document.addEventListener("keydown", handleGlobalKeyDown);
     return () => document.removeEventListener("keydown", handleGlobalKeyDown);
-  }, []);
+  }, [enableShortcut]);
 
   const handleChange = (e) => {
     const next = e.target.value;
@@ -128,6 +128,7 @@ QuickSearchBar.propTypes = {
   onSearch: PropTypes.func,
   placeholder: PropTypes.string,
   debounceMs: PropTypes.number,
+  enableShortcut: PropTypes.bool,
   disabled: PropTypes.bool,
   autoFocus: PropTypes.bool,
   className: PropTypes.string,

@@ -41,6 +41,7 @@ import CustomFilterTypeStatusPicker from "./pickers/CustomFilterTypeStatusPicker
 import YearPicker from "./pickers/YearPicker";
 import MonthPicker from "./pickers/MonthPicker";
 import LanguagePicker from "./pickers/LanguagePicker";
+import LanguageQuickPicker from "./pickers/LanguageQuickPicker";
 import AuthorityPicker from "./pickers/AuthorityPicker";
 import Helmet from "./helpers/Helmet";
 import AccountBox from "@material-ui/icons/AccountBox";
@@ -197,6 +198,7 @@ const DEFAULT_CONFIG = {
     { key: "core.YearPicker", ref: YearPicker },
     { key: "core.MonthPicker", ref: MonthPicker },
     { key: "core.LanguagePicker", ref: LanguagePicker },
+    { key: "core.LanguageQuickPicker", ref: LanguageQuickPicker },
     { key: "core.AuthorityPicker", ref: AuthorityPicker },
     { key: "core.route.role", ref: ROUTE_ROLE },
   ],
@@ -308,6 +310,7 @@ export {
   YearPicker,
   MonthPicker,
   LanguagePicker,
+  LanguageQuickPicker,
   PagedDataHandler,
   Form,
   FormPanel,

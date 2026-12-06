@@ -25,6 +25,8 @@ import {
 } from "@material-ui/core";
 import withModulesManager from "../../helpers/modules";
 import { _historyPush } from "../../helpers/history";
+import MenuSearchContext from "../../helpers/MenuSearchContext";
+import { formatMessage } from "../../helpers/i18n";
 
 const styles = (theme) => ({
   panel: {
@@ -159,7 +161,21 @@ function fetchSubmenuConfig(modulesManager, allEntries, entries, menuId, rights)
   return Array.from(uniqueEntriesFallback.values());
 }
 
+// Plain text of a menu label: a string, or a <FormattedMessage module id /> element
+const labelText = (node, intl) => {
+  if (node == null || node === false) return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  const props = node.props || {};
+  if (props.id && intl) {
+    return props.module ? formatMessage(intl, props.module, props.id) : intl.formatMessage({ id: props.id, defaultMessage: props.defaultMessage || props.id });
+  }
+  if (props.children) return [].concat(props.children).map((c) => labelText(c, intl)).join(" ");
+  return "";
+};
+
 class MainMenuContribution extends Component {
+  static contextType = MenuSearchContext;
+
   state = {
     expanded: false,
     anchorRef: React.createRef(),
@@ -239,9 +255,22 @@ class MainMenuContribution extends Component {
     );
   };
 
-  drawerMenu = (entries) => {
+  drawerMenu = (allEntries) => {
+    const { query = "", intl = null } = this.context || {};
+    let entries = allEntries;
+    if (query) {
+      const headerMatches = labelText(this.props.header, intl).toLowerCase().includes(query);
+      if (!headerMatches) {
+        entries = allEntries.filter((entry) => labelText(entry.text, intl).toLowerCase().includes(query));
+        if (!entries.length) return null;
+      }
+    }
     return (
-      <Accordion className={this.props.classes.panel} expanded={this.state.expanded} onChange={this.toggleExpanded}>
+      <Accordion
+        className={this.props.classes.panel}
+        expanded={query ? true : this.state.expanded}
+        onChange={this.toggleExpanded}
+      >
         <AccordionSummary expandIcon={<ExpandMoreIcon />} id={`${this.props.header}-header`}>
           <IconButton>{this.props.icon || <AssignmentTurnedInIcon />}</IconButton>
           <Typography className={this.props.classes.drawerHeading}>{this.props.header}</Typography>
