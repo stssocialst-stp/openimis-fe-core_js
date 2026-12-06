@@ -129,6 +129,8 @@ import ActiveFilterChips from "./components/generics/ActiveFilterChips";
 import EmptyState from "./components/generics/EmptyState";
 import ErrorState from "./components/generics/ErrorState";
 import TableSkeleton from "./components/generics/TableSkeleton";
+import PageBreadcrumbs from "./components/generics/PageBreadcrumbs";
+import GlobalSearchDialog from "./components/dialogs/GlobalSearchDialog";
 import { usePublicPageLanguage } from "./helpers/PublicPageLanguageContext";
 import { validatePassword } from "./helpers/passwordValidator";
 import { passwordGenerator } from "./helpers/passwordGenerator"
@@ -349,6 +351,8 @@ export {
   EmptyState,
   ErrorState,
   TableSkeleton,
+  PageBreadcrumbs,
+  GlobalSearchDialog,
   InfoButton,
   usePublicPageLanguage,
 };
