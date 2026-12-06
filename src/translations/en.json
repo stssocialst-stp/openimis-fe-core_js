@@ -209,5 +209,7 @@
   "core.menuSection.programasSociais": "Social Programs",
   "core.menuSection.operacoesFinanceiras": "Financial Operations",
   "core.menuSection.monitorizacao": "Monitoring",
-  "core.menuSection.administracao": "Administration"
+  "core.menuSection.administracao": "Administration",
+  "core.mutation.toast.success": "completed successfully",
+  "core.mutation.toast.error": "the operation failed"
 }

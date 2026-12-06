@@ -18,6 +18,7 @@ function reducer(
     fetchedHistoricalMutations: false,
     fetchingMutations: false,
     mutations: [],
+    lastCompletedMutation: null,
     filtersCache: {},
     fetchingRoles: false,
     fetchedRoles: false,
@@ -151,10 +152,28 @@ function reducer(
       };
     case "CORE_MUTATION_RESP": {
       const mutations = parseData(action.payload.data.mutationLogs);
+      // Detect mutations that just left the RECEIVED (0) state: 1 = ERROR, 2 = SUCCESS
+      const completed = mutations.filter((m) => {
+        if (m.status !== 1 && m.status !== 2) return false;
+        const prev = state.mutations.find((p) => p.clientMutationId === m.clientMutationId);
+        return !!prev && prev.status === 0;
+      });
+      let lastCompletedMutation = state.lastCompletedMutation;
+      if (completed.length) {
+        const m = completed[completed.length - 1];
+        lastCompletedMutation = {
+          seq: (state.lastCompletedMutation?.seq || 0) + 1,
+          clientMutationId: m.clientMutationId,
+          clientMutationLabel: m.clientMutationLabel,
+          status: m.status,
+          error: m.error,
+        };
+      }
       return {
         ...state,
         fetchingMutations: false,
         mutations: _.unionBy(mutations, state.mutations, "clientMutationId"),
+        lastCompletedMutation,
       };
     }
     case "CORE_MUTATION_ERR":

@@ -26,6 +26,7 @@ import PublishedComponent from "./generics/PublishedComponent";
 import PublicPageMiddleware from "./PublicPageMiddleware";
 import { ToastProvider } from "../helpers/ToastContext";
 import { ConfirmProvider } from "../helpers/ConfirmContext";
+import MutationFeedbackWatcher from "./MutationFeedbackWatcher";
 import { PublicPageLanguageProvider } from "../helpers/PublicPageLanguageContext";
 import { getCookie } from "../helpers/cookies";
 
@@ -150,6 +151,7 @@ const App = (props) => {
               <ConfirmProvider>
               <AlertDialog />
               <ConfirmDialog confirm={confirm} onConfirm={clearConfirm} />
+              {!!user && <MutationFeedbackWatcher />}
               {economicUnitConfig ? (
                 <Contributions
                   contributionKey={ECONOMIC_UNIT_DIALOG_CONTRIBUTION_KEY}

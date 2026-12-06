@@ -234,6 +234,8 @@ class SelectionMenu extends Component {
 
 const StyledSelectionMenu = injectIntl(withModulesManager(withTheme(withStyles(styles)(SelectionMenu))));
 
+const MUTATION_STATUS_SUCCEEDED = 2;
+
 class Searcher extends Component {
   state = {
     filters: {},
@@ -278,6 +280,20 @@ class Searcher extends Component {
       this.props.refetchOnMutation &&
       prevProps.mutationStatus !== this.props.mutationStatus &&
       this.props.mutationStatus === "SUCCEEDED"
+    ) {
+      this.props.fetch(this.filtersToQueryParams());
+      return;
+    }
+    // Global: re-fetch the current page (keeping filters, page and order) whenever a
+    // journalized mutation (create/update/delete...) completes successfully.
+    // Opt-out with refetchOnMutation={false}.
+    const last = this.props.lastCompletedMutation;
+    if (
+      this.props.refetchOnMutation !== false &&
+      !!last &&
+      last.seq !== prevProps.lastCompletedMutation?.seq &&
+      last.status === MUTATION_STATUS_SUCCEEDED &&
+      typeof this.props.fetch === "function"
     ) {
       this.props.fetch(this.filtersToQueryParams());
     }
@@ -742,7 +758,8 @@ const mapStateToProps = (state) => ({
   afterCursor: state.core?.savedPagination?.afterCursor,
   beforeCursor: state.core?.savedPagination?.beforeCursor,
   // This is not used directly, but is needed for Searcher component to be rerendered on change of calendar type
-  isSecondaryCalendarEnabled: state.core.isSecondaryCalendarEnabled ?? false
+  isSecondaryCalendarEnabled: state.core.isSecondaryCalendarEnabled ?? false,
+  lastCompletedMutation: state.core?.lastCompletedMutation ?? null,
 });
 
 const mapDispatchToProps = (dispatch) => {
