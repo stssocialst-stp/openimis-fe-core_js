@@ -18,17 +18,29 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
+const DEFAULT_HIDDEN_KEYS = [
+  "isDeleted",
+  "showHistory",
+  "applyDefaultValidityFilter",
+];
+
 const isFilterActive = (val) => {
   if (val === null || val === undefined || val === "") return false;
+  if (typeof val === "object" && !Array.isArray(val) && "value" in val) {
+    return isFilterActive(val.value);
+  }
   if (Array.isArray(val)) return val.length > 0;
   return true;
 };
 
 const formatDefaultValue = (val) => {
+  if (typeof val === "object" && val !== null && !Array.isArray(val) && "value" in val) {
+    return formatDefaultValue(val.value);
+  }
   if (typeof val === "boolean") return val ? "Sim" : "Não";
   if (Array.isArray(val)) return val.join(", ");
   if (typeof val === "object" && val !== null) {
-    return val.name || val.label || val.code || val.id || JSON.stringify(val);
+    return val.name || val.label || val.code || val.id || String(val);
   }
   return String(val);
 };
@@ -50,7 +62,10 @@ const ActiveFilterChips = ({
   if (!filters || typeof filters !== "object") return null;
 
   const activeEntries = Object.entries(filters).filter(
-    ([key, val]) => !excludeKeys.includes(key) && isFilterActive(val)
+    ([key, val]) =>
+      !excludeKeys.includes(key) &&
+      !DEFAULT_HIDDEN_KEYS.includes(key) &&
+      isFilterActive(val)
   );
 
   if (activeEntries.length === 0) return null;

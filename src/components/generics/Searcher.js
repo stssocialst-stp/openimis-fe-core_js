@@ -637,23 +637,7 @@ class Searcher extends Component {
                     <div className={classes.infoSection}>
                       {infoButtonContent && <InfoButton content={infoButtonContent} />}
                       <Grid item>
-                        {!fetchingItems ? (
-                          <span>
-                            {tableTitle}
-                            {totalCount !== null && (
-                              <Typography
-                                component="span"
-                                variant="body2"
-                                color="textSecondary"
-                                style={{ marginLeft: 8 }}
-                              >
-                                ({totalCount.toLocaleString()} {totalCount === 1 ? "resultado" : "resultados"})
-                              </Typography>
-                            )}
-                          </span>
-                        ) : (
-                          formatMessage(intl, "core", "table.resultsLoading")
-                        )}
+                        {!fetchingItems ? tableTitle : formatMessage(intl, "core", "table.resultsLoading")}
                       </Grid>
                     </div>
                   </Grid>

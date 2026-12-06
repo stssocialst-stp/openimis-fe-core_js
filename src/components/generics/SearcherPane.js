@@ -20,10 +20,32 @@ import QuickSearchBar from "./QuickSearchBar";
 import ActiveFilterChips from "./ActiveFilterChips";
 
 const styles = (theme) => ({
-  paper: theme.paper.body,
-  paperHeader: { ...theme.paper.header, display: "flex", justifyContent: "flex-end", itemAlign: "center" },
-  paperHeaderTitle: theme.paper.title,
-  paperHeaderAction: { ...theme.paper.action, display: "flex", justifyContent: "center", itemAlign: "center" },
+  paper: {
+    ...theme.paper.body,
+    backgroundColor: "#ffffff",
+    border: "1px solid #E5E7EB",
+    boxShadow: "none",
+  },
+  paperHeader: {
+    ...theme.paper.header,
+    backgroundColor: "#ffffff",
+    display: "flex",
+    justifyContent: "flex-end",
+    alignItems: "center",
+    flexWrap: "nowrap",
+    gap: theme.spacing(1),
+  },
+  paperHeaderTitle: {
+    ...theme.paper.title,
+    backgroundColor: "#ffffff",
+  },
+  paperHeaderAction: {
+    ...theme.paper.action,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    whiteSpace: "nowrap",
+  },
   paperDivider: theme.paper.divider,
   quickSearchWrapper: {
     padding: theme.spacing(1.5, 2, 0.5, 2),
