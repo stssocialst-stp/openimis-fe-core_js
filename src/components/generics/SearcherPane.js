@@ -1,4 +1,4 @@
-import React, { Component, Fragment } from "react";
+import React, { Fragment, useState, useMemo } from "react";
 import { injectIntl } from "react-intl";
 import _debounce from "lodash/debounce";
 
@@ -34,186 +34,184 @@ const styles = (theme) => ({
   },
 });
 
-class SearcherPane extends Component {
-  constructor(props) {
-    super(props);
-    const { refresh = () => {}, reset = () => {} } = this.props;
-    this.debouncedRefresh = _debounce(refresh, DEFAULT_DEBOUNCE_TIME);
-    this.debouncedReset = _debounce(reset, DEFAULT_DEBOUNCE_TIME);
-    this.state = {
-      showAdvancedFilters: false,
-    };
-  }
+function SearcherPane(props) {
+  const {
+    classes,
+    intl,
+    module,
+    del,
+    title = "search.title",
+    split = 8,
+    filterPane,
+    filters,
+    resultsPane = null,
+    reset,
+    refresh,
+    actions,
+    isCustomFiltering = false,
+    objectForCustomFiltering = null,
+    additionalCustomFilterParams = null,
+    moduleName = null,
+    objectType = null,
+    setAppliedCustomFilters = null,
+    appliedCustomFilters = null,
+    onChangeFilters,
+    appliedFiltersRowStructure = null,
+    setAppliedFiltersRowStructure = null,
+    applyNumberCircle = null,
+    quickSearch = null,
+    primaryFilters = null,
+    advancedFilters = null,
+    showActiveChips = true,
+    filterLabels = {},
+    valueFormatters = {},
+  } = props;
 
-  handleKeyDown = (event) => {
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+
+  const debouncedRefresh = useMemo(
+    () => _debounce(refresh || (() => {}), DEFAULT_DEBOUNCE_TIME),
+    [refresh]
+  );
+  const debouncedReset = useMemo(
+    () => _debounce(reset || (() => {}), DEFAULT_DEBOUNCE_TIME),
+    [reset]
+  );
+
+  const handleKeyDown = (event) => {
     if (event.key === ENTER_KEY) {
-      this.debouncedRefresh();
+      debouncedRefresh();
     }
   };
 
-  toggleAdvancedFilters = () => {
-    this.setState((prev) => ({ showAdvancedFilters: !prev.showAdvancedFilters }));
-  };
+  const quickSearchKey = quickSearch?.filterKey || "search";
+  const quickSearchValue = (filters && filters[quickSearchKey]) || "";
 
-  render() {
-    const {
-      classes,
-      module,
-      del,
-      title = "search.title",
-      split = 8,
-      filterPane,
-      filters,
-      resultsPane = null,
-      reset,
-      refresh,
-      actions,
-      isCustomFiltering = false,
-      objectForCustomFiltering = null,
-      additionalCustomFilterParams = null,
-      moduleName = null,
-      objectType = null,
-      setAppliedCustomFilters = null,
-      appliedCustomFilters = null,
-      onChangeFilters,
-      appliedFiltersRowStructure = null,
-      setAppliedFiltersRowStructure = null,
-      applyNumberCircle = null,
-      quickSearch = null,
-      primaryFilters = null,
-      advancedFilters = null,
-      showActiveChips = true,
-      filterLabels = {},
-      valueFormatters = {},
-    } = this.props;
-    const quickSearchKey = quickSearch?.filterKey || "search";
-    const quickSearchValue = (filters && filters[quickSearchKey]) || "";
-    return (
-      <Paper className={classes.paper}>
-        <Grid container>
-          <Grid item xs={split} className={classes.paperHeaderTitle}>
-            <FormattedMessage module={module} id={title} />
-          </Grid>
-          <Grid item xs={12 - split} className={classes.paperHeader}>
-            {(!!actions || !!refresh) && (
-              <>
-                {isCustomFiltering === true ? (
-                  <AdvancedFiltersDialog
-                    object={objectForCustomFiltering}
-                    additionalParams={additionalCustomFilterParams}
-                    moduleName={moduleName}
-                    objectType={objectType}
-                    setAppliedCustomFilters={setAppliedCustomFilters}
-                    appliedCustomFilters={appliedCustomFilters}
-                    onChangeFilters={onChangeFilters}
-                    appliedFiltersRowStructure={appliedFiltersRowStructure}
-                    setAppliedFiltersRowStructure={setAppliedFiltersRowStructure}
-                    applyNumberCircle={applyNumberCircle}
-                    searchCriteria={filters}
-                    deleteFilter={del}
-                  />
-                ) : (
-                  <></>
-                )}
-                {!!actions &&
-                  actions.map((a, idx) => (
-                    <Grid item key={`action-${idx}`} className={classes.paperHeaderAction}>
-                      <SearcherActionButton
-                        onClick={a.action}
-                        startIcon={a.icon}
-                        label={a.label || ''}
-                      />
-                    </Grid>
-                  ))}
-                {!!reset && (
-                  <Grid item key={`action-reset`} className={classes.paperHeaderAction}>
+  return (
+    <Paper className={classes.paper}>
+      <Grid container>
+        <Grid item xs={split} className={classes.paperHeaderTitle}>
+          <FormattedMessage module={module} id={title} />
+        </Grid>
+        <Grid item xs={12 - split} className={classes.paperHeader}>
+          {(!!actions || !!refresh) && (
+            <>
+              {isCustomFiltering === true ? (
+                <AdvancedFiltersDialog
+                  object={objectForCustomFiltering}
+                  additionalParams={additionalCustomFilterParams}
+                  moduleName={moduleName}
+                  objectType={objectType}
+                  setAppliedCustomFilters={setAppliedCustomFilters}
+                  appliedCustomFilters={appliedCustomFilters}
+                  onChangeFilters={onChangeFilters}
+                  appliedFiltersRowStructure={appliedFiltersRowStructure}
+                  setAppliedFiltersRowStructure={setAppliedFiltersRowStructure}
+                  applyNumberCircle={applyNumberCircle}
+                  searchCriteria={filters}
+                  deleteFilter={del}
+                />
+              ) : (
+                <></>
+              )}
+              {!!actions &&
+                actions.map((a, idx) => (
+                  <Grid item key={`action-${idx}`} className={classes.paperHeaderAction}>
                     <SearcherActionButton
-                      startIcon={<ResetFilterIcon />}
-                      onClick={this.debouncedReset}
-                      label={formatMessage(this.props.intl, module, "resetFilterTooltip")}
+                      onClick={a.action}
+                      startIcon={a.icon}
+                      label={a.label || ""}
                     />
                   </Grid>
-                )}
-                {!!refresh && (
-                  <Grid item key={`action-refresh`} className={classes.paperHeaderAction}>
-                    <SearcherActionButton
-                      startIcon={<DefaultSearchIcon />}
-                      onClick={this.debouncedRefresh}
-                      label={formatMessage(this.props.intl, module, "refreshFilterTooltip")}
-                    />
-                  </Grid>
-                )}
-              </>
-            )}
-          </Grid>
-          {(!!filterPane || !!primaryFilters || !!quickSearch) && (
-            <Fragment>
-              <Grid item xs={12} className={classes.paperDivider}>
-                <Divider />
-              </Grid>
-              {!!quickSearch && onChangeFilters && (
-                <Grid item xs={12} className={classes.quickSearchWrapper}>
-                  <QuickSearchBar
-                    value={quickSearchValue}
-                    placeholder={quickSearch.placeholder || "Pesquisar..."}
-                    onChange={(val) => {
-                      onChangeFilters({ ...filters, [quickSearchKey]: val });
-                    }}
-                    onSearch={() => this.debouncedRefresh()}
+                ))}
+              {!!reset && (
+                <Grid item key="action-reset" className={classes.paperHeaderAction}>
+                  <SearcherActionButton
+                    startIcon={<ResetFilterIcon />}
+                    onClick={debouncedReset}
+                    label={formatMessage(intl, module, "resetFilterTooltip")}
                   />
                 </Grid>
               )}
-              <Grid item xs={12} onKeyDown={this.handleKeyDown}>
-                {primaryFilters ? (
-                  <Fragment>
-                    {primaryFilters}
-                    {advancedFilters && (
-                      <Fragment>
-                        <Button
-                          size="small"
-                          color="primary"
-                          onClick={this.toggleAdvancedFilters}
-                          endIcon={this.state.showAdvancedFilters ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                          className={classes.moreFiltersButton}
-                        >
-                          {this.state.showAdvancedFilters ? "Menos filtros" : "Mais filtros"}
-                        </Button>
-                        <Collapse in={this.state.showAdvancedFilters}>{advancedFilters}</Collapse>
-                      </Fragment>
-                    )}
-                  </Fragment>
-                ) : (
-                  filterPane
-                )}
-              </Grid>
-              {showActiveChips && del && (
-                <Grid item xs={12}>
-                  <ActiveFilterChips
-                    filters={filters}
-                    excludeKeys={quickSearch ? [quickSearchKey] : []}
-                    filterLabels={filterLabels}
-                    valueFormatters={valueFormatters}
-                    onRemove={del}
-                    onClearAll={reset ? this.debouncedReset : undefined}
+              {!!refresh && (
+                <Grid item key="action-refresh" className={classes.paperHeaderAction}>
+                  <SearcherActionButton
+                    startIcon={<DefaultSearchIcon />}
+                    onClick={debouncedRefresh}
+                    label={formatMessage(intl, module, "refreshFilterTooltip")}
                   />
                 </Grid>
               )}
-            </Fragment>
-          )}
-          {!!resultsPane && (
-            <Fragment>
-              <Grid item xs={12} className={classes.paperDivider}>
-                <Divider />
-              </Grid>
-              <Grid item xs={12}>
-                {resultsPane}
-              </Grid>
-            </Fragment>
+            </>
           )}
         </Grid>
-      </Paper>
-    );
-  }
+        {(!!filterPane || !!primaryFilters || !!quickSearch) && (
+          <Fragment>
+            <Grid item xs={12} className={classes.paperDivider}>
+              <Divider />
+            </Grid>
+            {!!quickSearch && onChangeFilters && (
+              <Grid item xs={12} className={classes.quickSearchWrapper}>
+                <QuickSearchBar
+                  value={quickSearchValue}
+                  placeholder={quickSearch.placeholder || "Pesquisar..."}
+                  onChange={(val) => {
+                    onChangeFilters({ ...filters, [quickSearchKey]: val });
+                  }}
+                  onSearch={() => debouncedRefresh()}
+                />
+              </Grid>
+            )}
+            <Grid item xs={12} onKeyDown={handleKeyDown}>
+              {primaryFilters ? (
+                <Fragment>
+                  {primaryFilters}
+                  {advancedFilters && (
+                    <Fragment>
+                      <Button
+                        size="small"
+                        color="primary"
+                        onClick={() => setShowAdvancedFilters((prev) => !prev)}
+                        endIcon={showAdvancedFilters ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                        className={classes.moreFiltersButton}
+                      >
+                        {showAdvancedFilters ? "Menos filtros" : "Mais filtros"}
+                      </Button>
+                      <Collapse in={showAdvancedFilters}>{advancedFilters}</Collapse>
+                    </Fragment>
+                  )}
+                </Fragment>
+              ) : (
+                filterPane
+              )}
+            </Grid>
+            {showActiveChips && del && (
+              <Grid item xs={12}>
+                <ActiveFilterChips
+                  filters={filters}
+                  excludeKeys={quickSearch ? [quickSearchKey] : []}
+                  filterLabels={filterLabels}
+                  valueFormatters={valueFormatters}
+                  onRemove={del}
+                  onClearAll={reset ? debouncedReset : undefined}
+                />
+              </Grid>
+            )}
+          </Fragment>
+        )}
+        {!!resultsPane && (
+          <Fragment>
+            <Grid item xs={12} className={classes.paperDivider}>
+              <Divider />
+            </Grid>
+            <Grid item xs={12}>
+              {resultsPane}
+            </Grid>
+          </Fragment>
+        )}
+      </Grid>
+    </Paper>
+  );
 }
 
 export default injectIntl(withTheme(withStyles(styles)(SearcherPane)));
