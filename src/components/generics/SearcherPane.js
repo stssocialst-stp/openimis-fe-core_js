@@ -85,7 +85,9 @@ function SearcherPane(props) {
   };
 
   const quickSearchKey = quickSearch?.filterKey || "search";
-  const quickSearchValue = (filters && filters[quickSearchKey]) || "";
+  const rawQuickVal = filters && filters[quickSearchKey];
+  const quickSearchValue =
+    rawQuickVal && typeof rawQuickVal === "object" ? rawQuickVal.value || "" : rawQuickVal || "";
 
   return (
     <Paper className={classes.paper}>
@@ -156,7 +158,15 @@ function SearcherPane(props) {
                   value={quickSearchValue}
                   placeholder={quickSearch.placeholder || "Pesquisar..."}
                   onChange={(val) => {
-                    onChangeFilters({ ...filters, [quickSearchKey]: val });
+                    onChangeFilters([
+                      {
+                        id: quickSearchKey,
+                        value: val || null,
+                        filter:
+                          quickSearch.filter ||
+                          ((v) => ({ [quickSearchKey]: v })),
+                      },
+                    ]);
                   }}
                   onSearch={() => debouncedRefresh()}
                 />

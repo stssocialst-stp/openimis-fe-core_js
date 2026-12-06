@@ -87,13 +87,22 @@ const LanguageQuickPicker = ({ publicMode = false, publicLanguage, onPublicLangu
         document.cookie = `publicPageLanguage=${encodeURIComponent(code)}; path=/; max-age=31536000`;
         document.documentElement.lang = code;
       }
-      if (onPublicLanguageChange) onPublicLanguageChange(code);
-      showSuccess(`Idioma alterado para ${nativeName}`);
+      if (onPublicLanguageChange) {
+        onPublicLanguageChange(code);
+        showSuccess(`Idioma alterado para ${nativeName}`);
+      } else if (typeof window !== "undefined") {
+        window.location.reload();
+      }
       return;
     }
 
     try {
-      await dispatch(changeUserLanguage(code, "Change User Language"));
+      const res = await dispatch(changeUserLanguage(code, "Change User Language"));
+      if (res?.error || res?.payload?.errors) {
+        showError("Não foi possível alterar o idioma.");
+        return;
+      }
+      dispatch({ type: "CORE_SET_USER_LANGUAGE", payload: code });
       if (typeof document !== "undefined") {
         document.documentElement.lang = code;
       }

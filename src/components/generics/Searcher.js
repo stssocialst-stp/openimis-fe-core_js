@@ -34,6 +34,8 @@ import SearcherExport from "./SearcherExport";
 import SearcherPane from "./SearcherPane";
 import Table from "./Table";
 import InfoButton from "./InfoButton";
+import EmptyState from "./EmptyState";
+import TableSkeleton from "./TableSkeleton";
 
 const styles = (theme) => ({
   root: {
@@ -683,38 +685,47 @@ class Searcher extends Component {
                 </Grid>
                 <Divider />
                 <Grid item xs={12}>
-                  <Table
-                    size="small"
-                    module={module}
-                    selectWithCheckbox={selectWithCheckbox}
-                    fetching={fetchingItems}
-                    preHeaders={!!preHeaders && preHeaders(this.state.selection)}
-                    headers={headers(this.state.filters)}
-                    headerActions={this.headerActions(this.state.filters)}
-                    aligns={!!aligns && aligns()}
-                    itemFormatters={itemFormatters(this.state.filters)}
-                    rowLocked={(i) => rowLocked(this.state.selection, i)}
-                    rowHighlighted={(i) => rowHighlighted(this.state.selection, i)}
-                    rowHighlightedAlt={(i) => rowHighlightedAlt(this.state.selection, i)}
-                    rowSecondaryHighlighted={(i) => rowSecondaryHighlighted(i)}
-                    rowDisabled={(i) => rowDisabled(this.state.selection, i)}
-                    items={items}
-                    withPagination={withPagination}
-                    withSelection={withSelection}
-                    itemIdentifier={rowIdentifier}
-                    selection={this.state.selection}
-                    selectAll={this.state.selectAll}
-                    clearAll={this.state.clearAll}
-                    onChangeSelection={this.onChangeSelection}
-                    onDoubleClick={onDoubleClick}
-                    page={this.state.page}
-                    pageSize={this.state.pageSize}
-                    count={itemsPageInfo.totalCount}
-                    onChangePage={this.onChangePage}
-                    rowsPerPageOptions={rowsPerPageOptions}
-                    onChangeRowsPerPage={this.onChangeRowsPerPage}
-                    showOrdinalNumber = {showOrdinalNumber}
-                  />
+                  {fetchingItems && (!items || items.length === 0) ? (
+                    <TableSkeleton rows={5} columns={5} />
+                  ) : !fetchingItems && items && items.length === 0 ? (
+                    <EmptyState
+                      hasActiveFilters={Object.keys(this.state.filters || {}).length > 0}
+                      onClearFilters={this.resetFilters}
+                    />
+                  ) : (
+                    <Table
+                      size="small"
+                      module={module}
+                      selectWithCheckbox={selectWithCheckbox}
+                      fetching={fetchingItems}
+                      preHeaders={!!preHeaders && preHeaders(this.state.selection)}
+                      headers={headers(this.state.filters)}
+                      headerActions={this.headerActions(this.state.filters)}
+                      aligns={!!aligns && aligns()}
+                      itemFormatters={itemFormatters(this.state.filters)}
+                      rowLocked={(i) => rowLocked(this.state.selection, i)}
+                      rowHighlighted={(i) => rowHighlighted(this.state.selection, i)}
+                      rowHighlightedAlt={(i) => rowHighlightedAlt(this.state.selection, i)}
+                      rowSecondaryHighlighted={(i) => rowSecondaryHighlighted(i)}
+                      rowDisabled={(i) => rowDisabled(this.state.selection, i)}
+                      items={items}
+                      withPagination={withPagination}
+                      withSelection={withSelection}
+                      itemIdentifier={rowIdentifier}
+                      selection={this.state.selection}
+                      selectAll={this.state.selectAll}
+                      clearAll={this.state.clearAll}
+                      onChangeSelection={this.onChangeSelection}
+                      onDoubleClick={onDoubleClick}
+                      page={this.state.page}
+                      pageSize={this.state.pageSize}
+                      count={itemsPageInfo.totalCount}
+                      onChangePage={this.onChangePage}
+                      rowsPerPageOptions={rowsPerPageOptions}
+                      onChangeRowsPerPage={this.onChangeRowsPerPage}
+                      showOrdinalNumber={showOrdinalNumber}
+                    />
+                  )}
                 </Grid>
               </Fragment>
             )}

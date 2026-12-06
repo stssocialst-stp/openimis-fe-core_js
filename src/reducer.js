@@ -455,6 +455,31 @@ function reducer(
         ...state,
         isSecondaryCalendarEnabled: action.payload.isSecondaryCalendarEnabled,
       };
+    case "CORE_SET_USER_LANGUAGE":
+      return {
+        ...state,
+        user: {
+          ...state.user,
+          i_user: {
+            ...(state.user?.i_user || {}),
+            language: action.payload,
+          },
+        },
+      };
+    case "CHANGE_USER_LANGUAGE_RESP":
+      if (action.error || action.payload?.errors) {
+        return state;
+      }
+      return {
+        ...state,
+        user: {
+          ...state.user,
+          i_user: {
+            ...(state.user?.i_user || {}),
+            language: action.meta?.language || state.user?.i_user?.language,
+          },
+        },
+      };
     default:
       return state;
   }
