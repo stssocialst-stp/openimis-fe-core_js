@@ -164,7 +164,7 @@ function SearcherPane(props) {
                         value: val || null,
                         filter:
                           quickSearch.filter ||
-                          ((v) => ({ [quickSearchKey]: v })),
+                          ((v) => `${quickSearchKey}: "${String(v).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`),
                       },
                     ]);
                   }}
