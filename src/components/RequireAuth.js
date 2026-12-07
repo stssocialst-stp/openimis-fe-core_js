@@ -80,7 +80,7 @@ const useStyles = makeStyles((theme) => ({
   },
   
   appBarShift: {
-    width: `calc(100% - ${theme.menu.drawer.width})`,
+    width: `calc(100% - ${typeof theme.menu.drawer.width === "number" ? `${theme.menu.drawer.width}px` : theme.menu.drawer.width})`,
     marginLeft: theme.menu.drawer.width,
     transition: theme.transitions.create(["margin", "width"], {
       easing: theme.transitions.easing.easeOut,
