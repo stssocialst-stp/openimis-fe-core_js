@@ -96,6 +96,10 @@ function isExpectedUnauthError(response, type) {
   if (type === "CORE_REFRESH_AUTH_TOKEN") {
     return true;
   }
+  const path = typeof window !== "undefined" ? window.location.pathname : "";
+  if (path.includes("/login") || path.includes("/forgot_password")) {
+    return true;
+  }
   const errorMessages = response?.payload?.errors?.map((error) => error?.message).filter(Boolean) ?? [];
   return errorMessages.some((message) => {
     const lower = message.toLowerCase();

@@ -151,15 +151,15 @@ const LoginPage = ({ logo, logoFull }) => {
         <div className={classes.leftPanel}>
           <div>
             <Typography variant="h3" style={{ fontWeight: 700, letterSpacing: "0.08em", color: "#ffffff" }}>
-              {formatMessage("brandTitle", "KÉ NON")}
+              KÉ NON
             </Typography>
             <Typography variant="h6" style={{ marginTop: 12, fontWeight: 500, color: "#ffffff", lineHeight: 1.5 }}>
-              {formatMessage("brandSubtitle", "Sistema Nacional de Informação da Protecção Social")}
+              Sistema Nacional de Informação da Protecção Social
             </Typography>
           </div>
           <div>
-            <Typography variant="body2" style={{ color: "rgba(255, 255, 255, 0.88)", lineHeight: 1.6, maxWidth: 420 }}>
-              {formatMessage("brandDescription", "Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização.")}
+            <Typography variant="body2" style={{ color: "rgba(255, 255, 255, 0.9)", lineHeight: 1.6, maxWidth: 420 }}>
+              Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização.
             </Typography>
           </div>
         </div>
@@ -185,10 +185,10 @@ const LoginPage = ({ logo, logoFull }) => {
                 )}
                 <Grid item>
                   <Typography variant="h4" style={{ fontWeight: 700, color: "#0f172a" }}>
-                    {formatMessage("welcomeTitle", "Bem-vindo de volta")}
+                    Bem-vindo de volta
                   </Typography>
                   <Typography variant="body2" style={{ color: "#64748b", marginTop: 6, marginBottom: 12 }}>
-                    {formatMessage("welcomeSubtitle", "Introduza as suas credenciais para continuar")}
+                    Introduza as suas credenciais para continuar
                   </Typography>
                 </Grid>
                 {showMPassProvider ? (
@@ -267,7 +267,7 @@ const LoginPage = ({ logo, logoFull }) => {
                         variant="contained"
                         className={classes.submitButton}
                       >
-                        {formatMessage("loginBtn", "Iniciar sessão")}
+                        {formatMessage("loginBtn")}
                       </Button>
                     </Grid>
                     <Grid item>
