@@ -57,6 +57,9 @@ const styles = (theme) => ({
 
 const Accordion = withStyles({
   root: {
+    backgroundColor: "transparent",
+    border: "none",
+    outline: "none",
     boxShadow: "none",
     "&:not(:last-child)": {
       borderBottom: 0,
@@ -73,11 +76,18 @@ const Accordion = withStyles({
 
 const AccordionSummary = withStyles((theme) => ({
   root: {
-    backgroundColor: theme.palette.primary.main,
+    backgroundColor: "transparent",
+    border: "none",
+    outline: "none",
     color: theme.palette.secondary.main,
-    minHeight: 56,
+    minHeight: 48,
+    transition: "background-color 150ms ease",
+    "&:hover": {
+      backgroundColor: "rgba(255, 255, 255, 0.08)",
+    },
     "&$expanded": {
-      minHeight: 56,
+      minHeight: 48,
+      backgroundColor: "rgba(255, 255, 255, 0.12)",
     },
   },
   content: {
