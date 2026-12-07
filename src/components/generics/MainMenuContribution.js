@@ -105,8 +105,29 @@ const AccordionSummary = withStyles((theme) => ({
 
 const AccordionDetails = withStyles((theme) => ({
   root: {
-    padding: theme.spacing(2),
+    padding: theme.spacing(0.5, 1),
     display: "block",
+    backgroundColor: "transparent",
+    color: "rgba(255, 255, 255, 0.8)",
+    "& .MuiListItem-root": {
+      color: "rgba(255, 255, 255, 0.8)",
+      borderRadius: 6,
+      marginBottom: 2,
+      "&:hover": {
+        backgroundColor: "rgba(255, 255, 255, 0.08)",
+        color: "#ffffff",
+      },
+      "&:hover .MuiListItemIcon-root": {
+        color: "#ffffff",
+      },
+    },
+    "& .MuiListItemIcon-root": {
+      color: "rgba(255, 255, 255, 0.75)",
+      minWidth: 36,
+    },
+    "& .MuiListItemText-primary": {
+      color: "inherit",
+    },
   },
 }))(MuiAccordionDetails);
 
@@ -299,9 +320,6 @@ class MainMenuContribution extends Component {
                   <ListItemIcon>{entry.icon || <AssignmentTurnedInIcon />}</ListItemIcon>
                   <ListItemText primary={entry.text} />
                 </ListItem>
-                {entry.withDivider && (
-                  <Divider key={`${this.props.header}_${idx}_divider`} className={this.props.classes.drawerDivider} />
-                )}
               </Fragment>
             ))}
           </List>
