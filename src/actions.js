@@ -92,8 +92,23 @@ function isUnauthorizedGraphQLError(response) {
   return errorMessages.some((message) => message.toLowerCase().includes("unauthorized"));
 }
 
-function dispatchGraphQLErrorAlert(dispatch, response) {
+function isExpectedUnauthError(response, type) {
+  if (type === "CORE_REFRESH_AUTH_TOKEN") {
+    return true;
+  }
+  const errorMessages = response?.payload?.errors?.map((error) => error?.message).filter(Boolean) ?? [];
+  return errorMessages.some((message) => {
+    const lower = message.toLowerCase();
+    return lower.includes("token is required") || lower.includes("authentication credentials were not provided");
+  });
+}
+
+function dispatchGraphQLErrorAlert(dispatch, response, type) {
   if (!response?.error && !response?.payload?.errors?.length) {
+    return;
+  }
+
+  if (isExpectedUnauthError(response, type)) {
     return;
   }
 
@@ -140,7 +155,7 @@ export function graphql(payload, type = "GRAPHQL_QUERY", params = {}) {
           ],
         }),
       );
-      dispatchGraphQLErrorAlert(dispatch, response);
+      dispatchGraphQLErrorAlert(dispatch, response, type);
       if (response.error) {
         dispatch(coreAlert(formatServerError(response.payload)));
       }
@@ -337,6 +352,10 @@ export function login(credentials) {
         return { loginStatus: "CORE_AUTH_ERR", message: error.message };
       }
     } else {
+      const path = typeof window !== "undefined" ? window.location.pathname : "";
+      if (path.includes("/login") || path.includes("/forgot_password")) {
+        return { loginStatus: "CORE_AUTH_ERR", message: "" };
+      }
       await dispatch(refreshAuthToken());
       const action = await dispatch(loadUser());
       return { loginStatus: action.type, message: action?.payload?.response?.detail ?? "Error occurred while loading user." };
