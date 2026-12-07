@@ -390,6 +390,7 @@ class JournalDrawer extends Component {
             anchor="right"
             open={open}
             onClose={handleDrawer}
+            ModalProps={{ style: { zIndex: 1350 } }}
             className={clsx(classes.drawer, {
               [classes.drawerOpen]: open,
               [classes.drawerClose]: !open,

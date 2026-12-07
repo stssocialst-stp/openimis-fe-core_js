@@ -408,6 +408,7 @@ const RequireAuth = (props) => {
       >
         {children}
       </main>
+      {showJournalSidebar && <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.toggle} />}
     </>
   );
 };
