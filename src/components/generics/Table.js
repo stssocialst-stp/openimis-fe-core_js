@@ -3,12 +3,14 @@ import clsx from "clsx";
 import { injectIntl } from "react-intl";
 import _ from "lodash";
 import DeleteIcon from "@material-ui/icons/Delete";
+import VisibilityOutlinedIcon from "@material-ui/icons/VisibilityOutlined";
 import { withTheme, withStyles } from "@material-ui/core/styles";
 import {
   Typography,
   Divider,
   Box,
   IconButton,
+  Tooltip,
   Table as MUITable,
   TableRow,
   TableHead,
@@ -297,6 +299,7 @@ class Table extends Component {
                     />
                   </TableCell>
                 )}
+                {!!onDoubleClick && <TableCell style={{ width: 44, padding: "0 4px" }} />}
                 {localHeaders.map((h, idx) => {
                   if (headerSpans.length > idx && !headerSpans[idx]) return null;
                   return (
@@ -354,6 +357,22 @@ class Table extends Component {
                   {selectWithCheckbox && withSelection && (
                     <TableCell padding="checkbox">
                       <Checkbox checked={this.isSelected(i)} onChange={(e) => this.select(i, e)} color="primary" />
+                    </TableCell>
+                  )}
+                  {!!onDoubleClick && (
+                    <TableCell padding="none" style={{ width: 44, textAlign: "center" }}>
+                      <Tooltip title={this.props.intl?.formatMessage({ id: "core.action.view" }) || "Visualizar"}>
+                        <IconButton
+                          size="small"
+                          aria-label={this.props.intl?.formatMessage({ id: "core.action.view" }) || "Visualizar"}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onDoubleClick(i);
+                          }}
+                        >
+                          <VisibilityOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
                     </TableCell>
                   )}
                   {showOrdinalNumber && (

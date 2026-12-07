@@ -52,6 +52,7 @@
   "core.header.globalSearch": "Global Search",
   "core.header.language": "Language",
   "core.menu.searchPlaceholder": "Search menu...",
+  "core.action.view": "View",
   "core.LoginPage.authError": "The password or the username you've entered is incorrect.",
   "core.LoginPage.authErrorHealthFacilityContractInvalid": "Your contract has expired.",
   "core.LoginPage.authErrorGeneral": "Unknown error.",

@@ -17,5 +17,6 @@
   "core.header.journal": "Journal d'activités",
   "core.header.globalSearch": "Recherche globale",
   "core.header.language": "Langue",
-  "core.menu.searchPlaceholder": "Rechercher dans le menu..."
+  "core.menu.searchPlaceholder": "Rechercher dans le menu...",
+  "core.action.view": "Visualiser"
 }
