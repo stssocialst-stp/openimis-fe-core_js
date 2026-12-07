@@ -214,7 +214,8 @@ const RequireAuth = (props) => {
     setSecondaryCalendar,
     onEconomicDialogOpen,
     ...others
-  } = props;  const [isOpen, setOpen] = useBoolean();
+  } = props;  const isMobile = ["xs", "sm", "md"].includes(props.width);
+  const [isOpen, setOpen] = useBoolean();
   const [isDrawerOpen, setDrawerOpen] = useBoolean();
   const theme = useTheme();
   const classes = useStyles();
@@ -293,7 +294,7 @@ const RequireAuth = (props) => {
       <AppBar
         position="fixed"
         className={clsx({
-          [classes.appBarShift]: isOpen && theme.breakpoints.up("md"),
+          [classes.appBarShift]: !isMobile,
           [classes.appBar]: showJournalSidebar,
         })}
       >
@@ -356,30 +357,29 @@ const RequireAuth = (props) => {
           <Help />
         </Toolbar>
       </AppBar>
-      {isOpen && (
-        <ClickAwayListener onClickAway={setOpen.off}>
-          <nav className={classes.drawer}>
-            <Drawer
-              className={classes.drawer}
-              variant={["xs", "sm", "md"].includes(props.width) ? "temporary" : "persistent"}
-              onClose={setOpen.off}
-              anchor="left"
-              open={isOpen}
-              classes={{
-                paper: classes.drawerPaper,
-              }}
-            >
-              <MainMenuBar {...others} menuVariant="Drawer" contributionKey={MAIN_MENU_CONTRIBUTION_KEY}>
-                <Divider />
-              </MainMenuBar>
-            </Drawer>
-          </nav>
-        </ClickAwayListener>
+      {(!isMobile || isOpen) && (
+        <nav className={classes.drawer}>
+          <Drawer
+            className={classes.drawer}
+            variant={isMobile ? "temporary" : "permanent"}
+            onClose={setOpen.off}
+            anchor="left"
+            open={isMobile ? isOpen : true}
+            classes={{
+              paper: classes.drawerPaper,
+            }}
+          >
+            <MainMenuBar {...others} menuVariant="Drawer" contributionKey={MAIN_MENU_CONTRIBUTION_KEY}>
+              <Divider />
+            </MainMenuBar>
+          </Drawer>
+        </nav>
       )}
 
       <div className={classes.toolbar} />
       <main
         className={clsx({
+          [classes.contentShiftLeftSideMenu]: !isMobile,
           [classes.jrnlContentShift]: isDrawerOpen,
           [classes.content]: showJournalSidebar,
         })}
