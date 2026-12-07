@@ -400,9 +400,14 @@ class Table extends Component {
                               return "—";
                             }
                             if (typeof cellVal === "string" || typeof cellVal === "number") {
+                              const strVal = String(cellVal);
+                              const isoDateMatch = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(strVal);
+                              const displayVal = isoDateMatch
+                                ? `${isoDateMatch[3]}/${isoDateMatch[2]}/${isoDateMatch[1]}`
+                                : strVal;
                               return (
                                 <span
-                                  title={String(cellVal)}
+                                  title={displayVal}
                                   style={{
                                     display: "inline-block",
                                     maxWidth: 260,
@@ -412,7 +417,7 @@ class Table extends Component {
                                     verticalAlign: "bottom",
                                   }}
                                 >
-                                  {cellVal}
+                                  {displayVal}
                                 </span>
                               );
                             }
