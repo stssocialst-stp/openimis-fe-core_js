@@ -48,6 +48,7 @@
   "core.ForgotPasswordPage.backToLogin": "← Back to login",
   "core.ForgotPasswordPage.brandSubtitle": "National Social Protection Information System",
   "core.ForgotPasswordPage.brandDescription": "Integrated platform for social program management, payments, households, and monitoring.",
+  "core.header.journal": "Activity Journal",
   "core.LoginPage.authError": "The password or the username you've entered is incorrect.",
   "core.LoginPage.authErrorHealthFacilityContractInvalid": "Your contract has expired.",
   "core.LoginPage.authErrorGeneral": "Unknown error.",

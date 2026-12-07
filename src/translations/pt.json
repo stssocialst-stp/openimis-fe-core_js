@@ -13,5 +13,6 @@
   "core.ForgotPasswordPage.done": "Pedido enviado. Verifique o seu e-mail ou contacte o administrador.",
   "core.ForgotPasswordPage.backToLogin": "← Voltar para o início de sessão",
   "core.ForgotPasswordPage.brandSubtitle": "Sistema Nacional de Informação da Protecção Social",
-  "core.ForgotPasswordPage.brandDescription": "Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização."
+  "core.ForgotPasswordPage.brandDescription": "Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização.",
+  "core.header.journal": "Registo de Atividades"
 }

@@ -386,8 +386,10 @@ class JournalDrawer extends Component {
             onClick={this.hideMessages}
           />
           <Drawer
-            variant="permanent"
+            variant="temporary"
             anchor="right"
+            open={open}
+            onClose={handleDrawer}
             className={clsx(classes.drawer, {
               [classes.drawerOpen]: open,
               [classes.drawerClose]: !open,
