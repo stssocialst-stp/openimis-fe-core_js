@@ -97,8 +97,8 @@ const useStyles = makeStyles((theme) => ({
     },
   },
   toolbar: {
-    ...theme.mixins.toolbar,
-    marginTop: theme.spacing(2),
+    height: 56,
+    minHeight: 56,
   },
   drawer: {
     [theme.breakpoints.up("sm")]: {
@@ -314,6 +314,20 @@ const RequireAuth = (props) => {
           >
             <MenuIcon />
           </IconButton>
+          <Button
+            onClick={() => history.push("/home")}
+            style={{
+              color: "#ffffff",
+              fontWeight: 600,
+              letterSpacing: "0.08em",
+              fontSize: "0.95rem",
+              textTransform: "none",
+              padding: "4px 8px",
+              marginRight: 8,
+            }}
+          >
+            KÉ NON
+          </Button>
           <Typography variant="subtitle1" noWrap style={{ fontWeight: 500, color: "rgba(255,255,255,0.92)", marginLeft: 4 }}>
             {(() => {
               const p = history?.location?.pathname || "/";
