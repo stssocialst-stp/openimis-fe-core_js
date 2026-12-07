@@ -26,6 +26,7 @@ import JournalDrawer from "./JournalDrawer";
 import { useBoolean, useAuthentication } from "../helpers/hooks";
 import LanguageQuickPicker from "../pickers/LanguageQuickPicker";
 import GlobalSearchDialog from "./dialogs/GlobalSearchDialog";
+import UserMenu from "./UserMenu";
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import { Switch } from "@material-ui/core";
 import { useTranslations } from "../helpers/i18n";
@@ -346,6 +347,7 @@ const RequireAuth = (props) => {
           )}
           <GlobalSearchDialog />
           <LanguageQuickPicker />
+          <UserMenu onLogout={this.props.logout} />
           <Contributions
             contributionKey={ECONOMIC_UNIT_BUTTON_CONTRIBUTION_KEY}
             onEconomicDialogOpen={onEconomicDialogOpen}
