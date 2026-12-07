@@ -180,13 +180,16 @@ function SearcherPane(props) {
                   value={quickSearchValue}
                   placeholder={quickSearch.placeholder || "Pesquisar..."}
                   onChange={(val) => {
+                    const escaped = val ? String(val).replace(/\\/g, "\\\\").replace(/"/g, '\\"') : "";
                     onChangeFilters([
                       {
                         id: quickSearchKey,
                         value: val || null,
-                        filter:
-                          quickSearch.filter ||
-                          ((v) => `${quickSearchKey}: "${String(v).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`),
+                        filter: !val
+                          ? null
+                          : typeof quickSearch.filter === "function"
+                          ? quickSearch.filter(val)
+                          : quickSearch.filter || `${quickSearchKey}: "${escaped}"`,
                       },
                     ]);
                   }}
