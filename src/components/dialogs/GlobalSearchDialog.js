@@ -12,9 +12,11 @@ import {
   Divider,
   IconButton,
   Tooltip,
+  CircularProgress,
 } from "@material-ui/core";
 import { Search as SearchIcon, ArrowForward as ArrowIcon } from "@material-ui/icons";
 import withHistory from "../../helpers/history";
+import { baseApiUrl, apiHeaders } from "../../actions";
 
 const QUICK_ROUTES = [
   { group: "Navegação rápida", label: "Individuals", path: "/individual/individuals" },
@@ -27,12 +29,22 @@ const QUICK_ROUTES = [
   { group: "Navegação rápida", label: "Roles", path: "/core/roles" },
 ];
 
+const ENTITY_ROUTE_MAP = {
+  Individual: (id) => `/individual/individuals/${id}`,
+  Group: (id) => `/individual/groups/${id}`,
+  Ticket: (id) => `/grievance/tickets/${id}`,
+  Payroll: (id) => `/payroll/payrolls/${id}`,
+  User: (id) => `/admin/users/${id}`,
+};
+
 /**
- * Global Command Palette (Ctrl+K / Cmd+K) in the AppBar for quick navigation.
+ * Global Command Palette (Ctrl+K / Cmd+K) in the AppBar for quick navigation and globalSearch.
  */
 const GlobalSearchDialog = ({ history }) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [remoteResults, setRemoteResults] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -45,7 +57,42 @@ const GlobalSearchDialog = ({ history }) => {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const filtered = useMemo(() => {
+  useEffect(() => {
+    const term = query.trim();
+    if (!open || term.length < 2) {
+      setRemoteResults([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(`${baseApiUrl}/graphql`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...apiHeaders() },
+          credentials: "include",
+          body: JSON.stringify({
+            query: `query GlobalSearch($term: String!) { globalSearch(term: $term, first: 5) { type id uuid label sublabel } }`,
+            variables: { term },
+          }),
+        });
+        const json = await res.json();
+        if (!cancelled && json?.data?.globalSearch) {
+          setRemoteResults(json.data.globalSearch);
+        }
+      } catch (e) {
+        if (!cancelled) setRemoteResults([]);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, open]);
+
+  const filteredRoutes = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return QUICK_ROUTES;
     return QUICK_ROUTES.filter(
@@ -73,7 +120,7 @@ const GlobalSearchDialog = ({ history }) => {
             fullWidth
             variant="outlined"
             size="small"
-            placeholder="Ir para módulo ou página... (Ctrl+K)"
+            placeholder="Pesquisar registos ou ir para página... (Ctrl+K)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             InputProps={{
@@ -82,16 +129,42 @@ const GlobalSearchDialog = ({ history }) => {
                   <SearchIcon color="action" fontSize="small" />
                 </InputAdornment>
               ),
+              endAdornment: loading ? <CircularProgress size={16} /> : null,
             }}
           />
           <Divider style={{ margin: "10px 0" }} />
-          {filtered.length === 0 ? (
+          {remoteResults.length > 0 && (
+            <>
+              <Typography variant="caption" color="textSecondary" style={{ paddingLeft: 12 }}>
+                Registos
+              </Typography>
+              <List dense>
+                {remoteResults.map((item) => {
+                  const routeFn = ENTITY_ROUTE_MAP[item.type];
+                  const path = routeFn ? routeFn(item.uuid || item.id) : "/";
+                  return (
+                    <ListItem button key={`${item.type}-${item.id}`} onClick={() => handleSelect(path)}>
+                      <ListItemIcon style={{ minWidth: 32 }}>
+                        <ArrowIcon fontSize="small" color="primary" />
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={item.label}
+                        secondary={`${item.type}${item.sublabel ? ` · ${item.sublabel}` : ""}`}
+                      />
+                    </ListItem>
+                  );
+                })}
+              </List>
+              <Divider style={{ margin: "6px 0" }} />
+            </>
+          )}
+          {filteredRoutes.length === 0 && remoteResults.length === 0 ? (
             <Typography variant="body2" color="textSecondary" style={{ padding: 16, textAlign: "center" }}>
               Sem resultados para "{query}".
             </Typography>
           ) : (
             <List dense>
-              {filtered.map((item) => (
+              {filteredRoutes.map((item) => (
                 <ListItem button key={item.path} onClick={() => handleSelect(item.path)}>
                   <ListItemIcon style={{ minWidth: 32 }}>
                     <ArrowIcon fontSize="small" color="action" />
