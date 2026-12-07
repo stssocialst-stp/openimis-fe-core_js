@@ -347,7 +347,7 @@ const RequireAuth = (props) => {
           )}
           <GlobalSearchDialog />
           <LanguageQuickPicker />
-          <UserMenu onLogout={this.props.logout} />
+          <UserMenu onLogout={props.logout} />
           <Contributions
             contributionKey={ECONOMIC_UNIT_BUTTON_CONTRIBUTION_KEY}
             onEconomicDialogOpen={onEconomicDialogOpen}
@@ -361,7 +361,7 @@ const RequireAuth = (props) => {
           <nav className={classes.drawer}>
             <Drawer
               className={classes.drawer}
-              variant={isWidthDown("md", this.props.width) ? "temporary" : "persistent"}
+              variant={isWidthDown("md", props.width) ? "temporary" : "persistent"}
               onClose={setMenuOpen.toggle}
               anchor="left"
               open={isOpen}
