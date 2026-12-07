@@ -362,7 +362,7 @@ const RequireAuth = (props) => {
             <Drawer
               className={classes.drawer}
               variant={["xs", "sm", "md"].includes(props.width) ? "temporary" : "persistent"}
-              onClose={setMenuOpen.toggle}
+              onClose={setOpen.off}
               anchor="left"
               open={isOpen}
               classes={{
