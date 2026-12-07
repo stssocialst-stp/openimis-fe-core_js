@@ -35,6 +35,7 @@ import Table from "./Table";
 import InfoButton from "./InfoButton";
 import EmptyState from "./EmptyState";
 import TableSkeleton from "./TableSkeleton";
+import PageHeader from "./PageHeader";
 import ErrorState from "./ErrorState";
 
 const styles = (theme) => ({
@@ -579,10 +580,19 @@ class Searcher extends Component {
       showActiveChips = true,
       filterLabels = {},
       valueFormatters = {},
+      pageHeader = null,
     } = this.props;
     const totalCount = itemsPageInfo && typeof itemsPageInfo.totalCount === "number" ? itemsPageInfo.totalCount : null;
     return (
       <Fragment>
+        {!!pageHeader && (
+          <PageHeader
+            title={pageHeader.title}
+            subtitle={pageHeader.subtitle}
+            breadcrumbs={pageHeader.breadcrumbs}
+            actions={pageHeader.actions}
+          />
+        )}
         {!!FilterPane && (
           <SearcherPane
             module={module}

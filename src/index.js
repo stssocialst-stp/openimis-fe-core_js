@@ -133,6 +133,7 @@ import TableSkeleton from "./components/generics/TableSkeleton";
 import PageBreadcrumbs from "./components/generics/PageBreadcrumbs";
 import PageHeader from "./components/generics/PageHeader";
 import StatusBadge from "./components/generics/StatusBadge";
+import RowActionsMenu from "./components/generics/RowActionsMenu";
 import GlobalSearchDialog from "./components/dialogs/GlobalSearchDialog";
 import { usePublicPageLanguage } from "./helpers/PublicPageLanguageContext";
 import { validatePassword } from "./helpers/passwordValidator";
@@ -359,6 +360,7 @@ export {
   PageBreadcrumbs,
   PageHeader,
   StatusBadge,
+  RowActionsMenu,
   GlobalSearchDialog,
   InfoButton,
   usePublicPageLanguage,
