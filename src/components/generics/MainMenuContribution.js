@@ -85,9 +85,15 @@ const AccordionSummary = withStyles((theme) => ({
     "&:hover": {
       backgroundColor: "rgba(255, 255, 255, 0.08)",
     },
+    "& .MuiIconButton-root, & .MuiSvgIcon-root": {
+      color: "#CBD5E1",
+    },
     "&$expanded": {
       minHeight: 48,
       backgroundColor: "rgba(255, 255, 255, 0.12)",
+      "& .MuiIconButton-root, & .MuiSvgIcon-root": {
+        color: "#FFFFFF",
+      },
     },
   },
   content: {
