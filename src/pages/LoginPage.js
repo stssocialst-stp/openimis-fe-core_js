@@ -154,12 +154,12 @@ const LoginPage = ({ logo, logoFull }) => {
               KÉ NON
             </Typography>
             <Typography variant="h6" style={{ marginTop: 12, fontWeight: 500, color: "#ffffff", lineHeight: 1.5 }}>
-              Sistema Nacional de Informação da Protecção Social
+              {formatMessage("login.brandSubtitle")}
             </Typography>
           </div>
           <div>
             <Typography variant="body2" style={{ color: "rgba(255, 255, 255, 0.9)", lineHeight: 1.6, maxWidth: 420 }}>
-              Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização.
+              {formatMessage("login.brandDescription")}
             </Typography>
           </div>
         </div>
@@ -185,10 +185,10 @@ const LoginPage = ({ logo, logoFull }) => {
                 )}
                 <Grid item>
                   <Typography variant="h4" style={{ fontWeight: 700, color: "#0f172a" }}>
-                    Bem-vindo de volta
+                    {formatMessage("login.welcomeTitle")}
                   </Typography>
                   <Typography variant="body2" style={{ color: "#64748b", marginTop: 6, marginBottom: 12 }}>
-                    Introduza as suas credenciais para continuar
+                    {formatMessage("login.welcomeSubtitle")}
                   </Typography>
                 </Grid>
                 {showMPassProvider ? (
