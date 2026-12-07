@@ -62,7 +62,7 @@ function SearcherPane(props) {
     intl,
     module,
     del,
-    title = "search.title",
+    title = null,
     split = 8,
     filterPane,
     filters,
@@ -115,7 +115,7 @@ function SearcherPane(props) {
     <Paper className={classes.paper}>
       <Grid container>
         <Grid item xs={split} className={classes.paperHeaderTitle}>
-          <FormattedMessage module={module} id={title} />
+          {title && title !== "search.title" ? <FormattedMessage module={module} id={title} /> : null}
         </Grid>
         <Grid item xs={12 - split} className={classes.paperHeader}>
           {(!!actions || !!refresh) && (
