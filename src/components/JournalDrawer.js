@@ -378,8 +378,7 @@ class JournalDrawer extends Component {
   render() {
     const { theme, classes, open, handleDrawer } = this.props;
     return (
-      <ClickAwayListener onClickAway={(e) => open && handleDrawer()}>
-        <nav className={classes.drawer}>
+      <nav className={classes.drawer}>
           <StyledMessages
             anchorEl={this.state.messagesAnchor}
             messages={this.state.messages}
@@ -494,7 +493,6 @@ class JournalDrawer extends Component {
             </List>
           </Drawer>
         </nav>
-      </ClickAwayListener>
     );
   }
 }
