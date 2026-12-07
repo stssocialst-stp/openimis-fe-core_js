@@ -296,7 +296,7 @@ const RequireAuth = (props) => {
           [classes.appBar]: showJournalSidebar,
         })}
       >
-        <Toolbar>
+        <Toolbar style={{ minHeight: 56, height: 56 }}>
           <IconButton
             color="inherit"
             onClick={setOpen.toggle}
