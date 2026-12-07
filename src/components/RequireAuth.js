@@ -243,6 +243,7 @@ const RequireAuth = (props) => {
   if (!auth.isAuthenticated) {
     return <Redirect to={redirectTo} />;
   }
+  const { formatMessage } = useTranslations("core", modulesManager);
   if (cfg['openimis-fe-core_js']?.menuLeft === true) {
     return (
     <>
@@ -305,7 +306,7 @@ const RequireAuth = (props) => {
     </>
     )
   }
-  const { formatMessage } = useTranslations(module, modulesManager);
+  // formatMessage hoisted above menuLeft return
   return (
     <>
       <AppBar
