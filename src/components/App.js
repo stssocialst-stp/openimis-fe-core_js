@@ -90,7 +90,7 @@ const App = (props) => {
     if (user) {
       lang = localesManager.getFileNameByLang(user.language);
     } else {
-      const cookieLang = publicLanguage || getCookie(PUBLIC_PAGE_LANGUAGE_STORAGE_KEY);
+      const cookieLang = publicLanguage || getCookie(PUBLIC_PAGE_LANGUAGE_STORAGE_KEY) || "pt";
       lang = cookieLang
         ? localesManager.getFileNameByLang(cookieLang) ?? cookieLang
         : localesManager.getFileNameByLang(navigator.language) ?? "en";
