@@ -283,6 +283,7 @@ class Table extends Component {
                     </TableCell>
                   );
                 })}
+                {!!onDoubleClick && <TableCell style={{ width: 44, padding: "0 4px" }} />}
               </TableRow>
             </TableHead>
           )}
@@ -299,7 +300,6 @@ class Table extends Component {
                     />
                   </TableCell>
                 )}
-                {!!onDoubleClick && <TableCell style={{ width: 44, padding: "0 4px" }} />}
                 {localHeaders.map((h, idx) => {
                   if (headerSpans.length > idx && !headerSpans[idx]) return null;
                   return (
@@ -329,6 +329,7 @@ class Table extends Component {
                     </TableCell>
                   );
                 })}
+                {!!onDoubleClick && <TableCell style={{ width: 44, padding: "0 4px" }} />}
               </TableRow>
             </TableHead>
           )}
@@ -357,22 +358,6 @@ class Table extends Component {
                   {selectWithCheckbox && withSelection && (
                     <TableCell padding="checkbox">
                       <Checkbox checked={this.isSelected(i)} onChange={(e) => this.select(i, e)} color="primary" />
-                    </TableCell>
-                  )}
-                  {!!onDoubleClick && (
-                    <TableCell padding="none" style={{ width: 44, textAlign: "center" }}>
-                      <Tooltip title={this.props.intl?.formatMessage({ id: "core.action.view" }) || "Visualizar"}>
-                        <IconButton
-                          size="small"
-                          aria-label={this.props.intl?.formatMessage({ id: "core.action.view" }) || "Visualizar"}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onDoubleClick(i);
-                          }}
-                        >
-                          <VisibilityOutlinedIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
                     </TableCell>
                   )}
                   {showOrdinalNumber && (
@@ -445,6 +430,22 @@ class Table extends Component {
                         </TableCell>
                       );
                     })}
+                  {!!onDoubleClick && (
+                    <TableCell padding="none" style={{ width: 44, textAlign: "center", whiteSpace: "nowrap" }}>
+                      <Tooltip title={this.props.intl?.formatMessage({ id: "core.action.view" }) || "Visualizar"}>
+                        <IconButton
+                          size="small"
+                          aria-label={this.props.intl?.formatMessage({ id: "core.action.view" }) || "Visualizar"}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onDoubleClick(i);
+                          }}
+                        >
+                          <VisibilityOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
+                  )}
                 </TableRow>
               ))}
           </TableBody>
