@@ -1,7 +1,8 @@
 import React, { Component, Fragment } from "react";
 import { withTheme, withStyles } from "@material-ui/core/styles";
 import { injectIntl } from "react-intl";
-import { Fab, Grid, Paper, IconButton, Typography, Divider, Tooltip } from "@material-ui/core";
+import { Button, Fab, Grid, Paper, IconButton, Typography, Divider, Tooltip } from "@material-ui/core";
+import { Prompt } from "react-router-dom";
 import AddIcon from "@material-ui/icons/Add";
 import SaveIcon from "@material-ui/icons/Save";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -127,6 +128,10 @@ class Form extends Component {
 
     return (
       <Fragment>
+        <Prompt
+          when={Boolean(this.state.dirty && !this.state.saving)}
+          message="Tem alterações não guardadas. Tem a certeza que pretende sair?"
+        />
         <form noValidate autoComplete="off">
           <Grid container>
             <Grid item xs={12}>
@@ -243,6 +248,37 @@ class Form extends Component {
             />
           )}
         </form>
+        {!!save && (
+          <div
+            style={{
+              position: "sticky",
+              bottom: 0,
+              zIndex: 10,
+              backgroundColor: "#ffffff",
+              borderTop: "1px solid #E5E7EB",
+              padding: "12px 24px",
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: 12,
+              marginTop: 16,
+            }}
+          >
+            <Button
+              variant="outlined"
+              onClick={() => this.props.history && this.props.history.goBack()}
+            >
+              Cancelar
+            </Button>
+            <Button
+              variant="contained"
+              disabled={!!this.state.saving || (!!canSave && !canSave()) || (!this.state.dirty && !openDirty)}
+              onClick={() => this.save(this.props.edited)}
+              style={{ backgroundColor: "#0F766E", color: "#ffffff", textTransform: "none", fontWeight: 600 }}
+            >
+              Guardar
+            </Button>
+          </div>
+        )}
         {!enableActionButtons && (
           <div className={classes.tooltipContainer}>
             {filteredTooltips.map((item, index) => (
