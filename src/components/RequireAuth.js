@@ -375,7 +375,7 @@ const RequireAuth = (props) => {
           </nav>
         </ClickAwayListener>
       )}
-      {showJournalSidebar && <JournalDrawer open={isDrawerOpen} handleDrawer={setDrawerOpen.toggle} />}
+
       <div className={classes.toolbar} />
       <main
         className={clsx({
