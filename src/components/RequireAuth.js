@@ -251,8 +251,19 @@ const RequireAuth = (props) => {
           <Contributions {...others} contributionKey={APP_BAR_CONTRIBUTION_KEY}>
             <div className={classes.grow} />
           </Contributions>
-          <LogoutButton className={classes.toolbarDrawerLogout}/>
-          <Help />
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <GlobalSearchDialog />
+            <Tooltip title={formatMessage("core.header.journal")}>
+              <IconButton color="inherit" onClick={setJournalOpen.on} aria-label={formatMessage("core.header.journal")}>
+                <Badge color="secondary" variant="dot" invisible={!hasPendingMutations}>
+                  <HistoryIcon />
+                </Badge>
+              </IconButton>
+            </Tooltip>
+            <LanguageQuickPicker />
+            <UserMenu onLogout={props.logout} />
+            <Help />
+          </div>
         </Toolbar>
       </AppBar>
       <Drawer
@@ -281,12 +292,10 @@ const RequireAuth = (props) => {
           </Hidden>
           </Button>
             <div className={classes.drawerContainer}></div>
-              <MainMenuBar {...others} menuVariant="Drawer" contributionKey={MAIN_MENU_CONTRIBUTION_KEY}>
-                <Divider />
-              </MainMenuBar>
+              <MainMenuBar {...others} menuVariant="Drawer" contributionKey={MAIN_MENU_CONTRIBUTION_KEY} />
             <div/>
             </Drawer>  
-          <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.toggle} />
+          <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.off} />
       <main
         className={classes.contentShiftLeftSideMenu}
         style={{ paddingTop: 64 }}
