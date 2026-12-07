@@ -10,7 +10,7 @@ import {
   ListItemText,
   Typography,
   Divider,
-  IconButton,
+  Button,
   Tooltip,
   CircularProgress,
 } from "@material-ui/core";
@@ -109,9 +109,22 @@ const GlobalSearchDialog = ({ history }) => {
   return (
     <>
       <Tooltip title="Pesquisa global (Ctrl+K)">
-        <IconButton color="inherit" aria-label="Pesquisa global" onClick={() => setOpen(true)}>
-          <SearchIcon />
-        </IconButton>
+        <Button
+          color="inherit"
+          aria-label="Pesquisa global"
+          onClick={() => setOpen(true)}
+          startIcon={<SearchIcon fontSize="small" />}
+          style={{
+            textTransform: "none",
+            backgroundColor: "rgba(255,255,255,0.12)",
+            borderRadius: 6,
+            padding: "4px 12px",
+            marginRight: 8,
+            fontSize: "0.85rem",
+          }}
+        >
+          Pesquisar… ⌘K
+        </Button>
       </Tooltip>
       <Dialog open={open} onClose={() => setOpen(false)} maxWidth="sm" fullWidth>
         <DialogContent style={{ padding: 12 }}>
