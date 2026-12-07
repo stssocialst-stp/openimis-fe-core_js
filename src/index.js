@@ -2,6 +2,7 @@ import App from "./components/App";
 import React from "react";
 import messages_en from "./translations/en.json";
 import messages_pt from "./translations/pt.json";
+import messages_fr from "./translations/fr.json";
 import KeepLegacyAlive from "./components/KeepLegacyAlive";
 import AutoSuggestion from "./components/inputs/AutoSuggestion";
 import Autocomplete from "./components/inputs/Autocomplete";
@@ -154,7 +155,7 @@ const ROUTE_ROLES = "roles";
 const ROUTE_ROLE = "roles/role";
 
 const DEFAULT_CONFIG = {
-  "translations": [{ key: "en", messages: messages_en }, { key: "pt", messages: messages_pt }],
+  "translations": [{ key: "en", messages: messages_en }, { key: "pt", messages: messages_pt }, { key: "fr", messages: messages_fr }],
   "reducers": [{ key: "core", reducer: reducer }],
   "reports": [
     {

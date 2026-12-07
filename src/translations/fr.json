@@ -1,0 +1,7 @@
+{
+  "core.LoginPage.loginBtn": "Se connecter",
+  "core.LoginPage.login.brandSubtitle": "Système National d'Information de la Protection Sociale",
+  "core.LoginPage.login.brandDescription": "Plateforme intégrée pour la gestion des programmes sociaux, des paiements, des ménages et du suivi.",
+  "core.LoginPage.login.welcomeTitle": "Bon retour",
+  "core.LoginPage.login.welcomeSubtitle": "Entrez vos identifiants pour continuer"
+}
