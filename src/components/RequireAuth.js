@@ -366,7 +366,7 @@ const RequireAuth = (props) => {
             <GlobalSearchDialog />
             {showJournalSidebar && (
               <Tooltip title={formatMessage("core.header.journal")}>
-                <IconButton color="inherit" onClick={setJournalOpen.toggle} aria-label={formatMessage("core.header.journal")}>
+                <IconButton color="inherit" onClick={setJournalOpen.on} aria-label={formatMessage("core.header.journal")}>
                   <Badge color="secondary" variant="dot" invisible={!hasPendingMutations}>
                     <HistoryIcon />
                   </Badge>
@@ -408,7 +408,7 @@ const RequireAuth = (props) => {
       >
         {children}
       </main>
-      {showJournalSidebar && <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.toggle} />}
+      {showJournalSidebar && <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.off} />}
     </>
   );
 };

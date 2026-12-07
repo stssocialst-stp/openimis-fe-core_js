@@ -403,12 +403,22 @@ class JournalDrawer extends Component {
             }}
             open={open}
           >
-            <Grid container className={classes.toolbar} justify="center" alignItems="center">
-              <Grid item>
-                <IconButton onClick={handleDrawer}>{open ? <ChevronRightIcon /> : <ChevronLeftIcon />}</IconButton>
-              </Grid>
-            </Grid>
-            <Divider />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "12px 16px",
+                borderBottom: "1px solid #e2e8f0",
+              }}
+            >
+              <Typography variant="subtitle1" style={{ fontWeight: 600, color: "#0f172a" }}>
+                {this.props.intl?.formatMessage({ id: "core.header.journal" }) || "Registo de Atividades"}
+              </Typography>
+              <IconButton size="small" onClick={handleDrawer} aria-label="Fechar">
+                <ChevronRightIcon />
+              </IconButton>
+            </div>
             <List>
               {this.state.displayedMutations.map((m, idx) => (
                 <Fragment key={`mutation${idx}`}>
