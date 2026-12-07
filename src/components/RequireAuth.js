@@ -289,6 +289,7 @@ const RequireAuth = (props) => {
           <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.toggle} />
       <main
         className={classes.contentShiftLeftSideMenu}
+        style={{ paddingTop: 64 }}
       >
         {children}
       </main>
