@@ -335,13 +335,6 @@ const RequireAuth = (props) => {
               return seg.charAt(0).toUpperCase() + seg.slice(1).replace(/([A-Z])/g, " $1");
             })()}
           </Typography>
-          <Hidden smDown implementation="css">
-            <Tooltip title={modulesManager.getModulesVersions().join(", ")}>
-              <Typography variant="caption" className={classes.appVersions}>
-                {modulesManager.getOpenIMISVersion()}
-              </Typography>
-            </Tooltip>
-          </Hidden>
           {isAppBarMenu && (
             <Hidden smDown implementation="css">
               <MainMenuBar {...others} menuVariant="AppBar" contributionKey={MAIN_MENU_CONTRIBUTION_KEY}>
