@@ -206,7 +206,9 @@ const LoginPage = ({ logo, logoFull }) => {
                       </Button>
                     </Grid>
                     <Grid item>
-                      <Button onClick={redirectToForgotPassword}>{formatMessage("forgotPassword")}</Button>
+                      <Button size="small" style={{ textTransform: "none", fontSize: "0.8rem" }} onClick={redirectToForgotPassword}>
+                        {formatMessage("forgotPassword")}
+                      </Button>
                       <Contributions contributionKey={LOGIN_PAGE_CONTRIBUTION_KEY} />
                     </Grid>
                   </>
