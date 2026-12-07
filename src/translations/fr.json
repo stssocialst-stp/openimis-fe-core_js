@@ -3,5 +3,15 @@
   "core.LoginPage.login.brandSubtitle": "Système National d'Information de la Protection Sociale",
   "core.LoginPage.login.brandDescription": "Plateforme intégrée pour la gestion des programmes sociaux, des paiements, des ménages et du suivi.",
   "core.LoginPage.login.welcomeTitle": "Bon retour",
-  "core.LoginPage.login.welcomeSubtitle": "Entrez vos identifiants pour continuer"
+  "core.LoginPage.login.welcomeSubtitle": "Entrez vos identifiants pour continuer",
+  "core.ForgotPasswordPage.pageTitle": "Récupérer le mot de passe",
+  "core.ForgotPasswordPage.recoverTitle": "Récupérer le mot de passe",
+  "core.ForgotPasswordPage.explanationMessage": "Entrez votre nom d'utilisateur pour recevoir les instructions de réinitialisation.",
+  "core.ForgotPasswordPage.contactAdministrator": "Si vous ne pouvez pas accéder à votre compte, contactez l'administrateur système.",
+  "core.ForgotPasswordPage.username.label": "Nom d'utilisateur",
+  "core.ForgotPasswordPage.submitBtn": "Envoyer la demande",
+  "core.ForgotPasswordPage.done": "Demande envoyée. Vérifiez votre e-mail ou contactez l'administrateur.",
+  "core.ForgotPasswordPage.backToLogin": "← Retour à la connexion",
+  "core.ForgotPasswordPage.brandSubtitle": "Système National d'Information de la Protection Sociale",
+  "core.ForgotPasswordPage.brandDescription": "Plateforme intégrée pour la gestion des programmes sociaux, des paiements, des ménages et du suivi."
 }

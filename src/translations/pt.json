@@ -3,5 +3,15 @@
   "core.LoginPage.login.brandSubtitle": "Sistema Nacional de Informação da Protecção Social",
   "core.LoginPage.login.brandDescription": "Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização.",
   "core.LoginPage.login.welcomeTitle": "Bem-vindo de volta",
-  "core.LoginPage.login.welcomeSubtitle": "Introduza as suas credenciais para continuar"
+  "core.LoginPage.login.welcomeSubtitle": "Introduza as suas credenciais para continuar",
+  "core.ForgotPasswordPage.pageTitle": "Recuperar palavra-passe",
+  "core.ForgotPasswordPage.recoverTitle": "Recuperar palavra-passe",
+  "core.ForgotPasswordPage.explanationMessage": "Introduza o seu nome de utilizador para receber instruções de recuperação.",
+  "core.ForgotPasswordPage.contactAdministrator": "Se não conseguir aceder à sua conta, contacte o administrador do sistema.",
+  "core.ForgotPasswordPage.username.label": "Nome de utilizador",
+  "core.ForgotPasswordPage.submitBtn": "Enviar pedido",
+  "core.ForgotPasswordPage.done": "Pedido enviado. Verifique o seu e-mail ou contacte o administrador.",
+  "core.ForgotPasswordPage.backToLogin": "← Voltar para o início de sessão",
+  "core.ForgotPasswordPage.brandSubtitle": "Sistema Nacional de Informação da Protecção Social",
+  "core.ForgotPasswordPage.brandDescription": "Plataforma integrada para gestão de programas sociais, pagamentos, agregados familiares e monitorização."
 }
