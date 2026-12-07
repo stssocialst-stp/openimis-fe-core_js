@@ -394,7 +394,30 @@ class Table extends Component {
                           )}
                           key={`v-${iidx}-${fidx}`}
                         >
-                          {f(i, iidx)}
+                          {(() => {
+                            const cellVal = f(i, iidx);
+                            if (cellVal === null || cellVal === undefined || cellVal === "") {
+                              return "—";
+                            }
+                            if (typeof cellVal === "string" || typeof cellVal === "number") {
+                              return (
+                                <span
+                                  title={String(cellVal)}
+                                  style={{
+                                    display: "inline-block",
+                                    maxWidth: 260,
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
+                                    whiteSpace: "nowrap",
+                                    verticalAlign: "bottom",
+                                  }}
+                                >
+                                  {cellVal}
+                                </span>
+                              );
+                            }
+                            return cellVal;
+                          })()}
                         </TableCell>
                       );
                     })}
