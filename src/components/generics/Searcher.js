@@ -314,6 +314,16 @@ class Searcher extends Component {
   }
 
 
+  // Filters fixed by the page context (defaultFilters still at their initial value, e.g. group_Id,
+  // individualId) are not user choices: they are not shown as removable chips.
+  contextFilterKeys = () => {
+    const defaults = this.props.defaultFilters || {};
+    const current = this.state.filters || {};
+    return Object.keys(defaults).filter(
+      (k) => !!current[k] && JSON.stringify(current[k]?.value) === JSON.stringify(defaults[k]?.value),
+    );
+  };
+
   filtersToQueryParams = () => {
     const { page, afterCursor, beforeCursor } = this.state;
     const { module, saveCurrentPaginationPage } = this.props;
@@ -625,6 +635,7 @@ class Searcher extends Component {
             showActiveChips={showActiveChips}
             filterLabels={filterLabels}
             valueFormatters={valueFormatters}
+            chipExcludeKeys={this.contextFilterKeys()}
           />
         )}
         {!!contributionKey && <Contributions contributionKey={contributionKey} />}

@@ -20,8 +20,17 @@ const useStyles = makeStyles((theme) => ({
 
 const DEFAULT_HIDDEN_KEYS = [
   "isDeleted",
+  "individual_IsDeleted",
+  "group_IsDeleted",
   "showHistory",
   "applyDefaultValidityFilter",
+  "individualId",
+  "individual_Id",
+  "group_Id",
+  "groupId",
+  "benefitPlanId",
+  "policyHolderId",
+  "payrollId",
 ];
 
 const isFilterActive = (val) => {

@@ -85,6 +85,7 @@ function SearcherPane(props) {
     primaryFilters = null,
     advancedFilters = null,
     showActiveChips = true,
+    chipExcludeKeys = [],
     filterLabels = {},
     valueFormatters = {},
   } = props;
@@ -224,7 +225,7 @@ function SearcherPane(props) {
               <Grid item xs={12}>
                 <ActiveFilterChips
                   filters={filters}
-                  excludeKeys={quickSearch ? [quickSearchKey] : []}
+                  excludeKeys={[...(quickSearch ? [quickSearchKey] : []), ...chipExcludeKeys]}
                   filterLabels={filterLabels}
                   valueFormatters={valueFormatters}
                   onRemove={del}

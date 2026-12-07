@@ -4,7 +4,6 @@ import { injectIntl } from "react-intl";
 import { Button, Fab, Grid, Paper, IconButton, Typography, Divider, Tooltip } from "@material-ui/core";
 import { Prompt } from "react-router-dom";
 import AddIcon from "@material-ui/icons/Add";
-import SaveIcon from "@material-ui/icons/Save";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import FormattedMessage from "./FormattedMessage";
 import Contributions from "./Contributions";
@@ -94,21 +93,7 @@ class Form extends Component {
         ),
         tooltip: addTooltip || formatMessage(this.props.intl, module, "addTooltip"),
       },
-      {
-        condition: (!!this.state.dirty || !!openDirty) && !!save,
-        content: (
-          <span>
-            <Fab
-              color="primary"
-              disabled={!!this.state.saving || (!!canSave && !canSave())}
-              onClick={(e) => this.save(this.props.edited)}
-            >
-              <SaveIcon />
-            </Fab>
-          </span>
-        ),
-        tooltip: saveTooltip || formatMessage(this.props.intl, module, "saveTooltip"),
-      },
+      // (no floating save button: the sticky Cancelar/Guardar bar below replaces it)
       {
         condition: (!!this.state.dirty || !!openDirty) && !!fab,
         content: (
@@ -248,7 +233,7 @@ class Form extends Component {
             />
           )}
         </form>
-        {!!save && (
+        {!!save && !!this.state.dirty && (
           <div
             style={{
               position: "sticky",
@@ -256,6 +241,8 @@ class Form extends Component {
               zIndex: 10,
               backgroundColor: "#ffffff",
               borderTop: "1px solid #E5E7EB",
+              boxShadow: "0 -4px 12px rgba(17, 24, 39, 0.08)",
+              alignItems: "center",
               padding: "12px 24px",
               display: "flex",
               justifyContent: "flex-end",
@@ -263,11 +250,15 @@ class Form extends Component {
               marginTop: 16,
             }}
           >
+            <Typography variant="body2" style={{ marginRight: "auto", color: "#6B7280" }}>
+              {formatMessage(this.props.intl, "core", "form.unsavedChanges")}
+            </Typography>
             <Button
               variant="outlined"
               onClick={() => this.props.history && this.props.history.goBack()}
+              style={{ textTransform: "none" }}
             >
-              Cancelar
+              {formatMessage(this.props.intl, "core", "form.cancel")}
             </Button>
             <Button
               variant="contained"
@@ -275,7 +266,7 @@ class Form extends Component {
               onClick={() => this.save(this.props.edited)}
               style={{ backgroundColor: "#0F766E", color: "#ffffff", textTransform: "none", fontWeight: 600 }}
             >
-              Guardar
+              {formatMessage(this.props.intl, "core", "form.save")}
             </Button>
           </div>
         )}
