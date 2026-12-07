@@ -187,7 +187,6 @@ const useStyles = makeStyles((theme) => ({
     },
   },
   drawer: {
-    ...theme.mixins.toolbar,
     width: theme.menu.drawer.width,
     flexShrink: 0,
   },
@@ -336,16 +335,6 @@ const RequireAuth = (props) => {
               return seg.charAt(0).toUpperCase() + seg.slice(1).replace(/([A-Z])/g, " $1");
             })()}
           </Typography>
-          <Button className={classes.appName} onClick={(e) => history.push("/")}>
-            {isAppBarMenu && (
-              <Hidden smDown implementation="css">
-                <img className={classes.logo} src={logo} alt="Logo of openIMIS" />
-              </Hidden>
-            )}
-            {!disableTextLogo && (
-              <FormattedMessage module="core" id="appName" defaultMessage={<FormattedMessage id="root.appName" />} />
-            )}
-          </Button>
           <Hidden smDown implementation="css">
             <Tooltip title={modulesManager.getModulesVersions().join(", ")}>
               <Typography variant="caption" className={classes.appVersions}>
