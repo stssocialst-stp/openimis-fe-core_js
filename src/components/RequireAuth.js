@@ -361,7 +361,8 @@ const RequireAuth = (props) => {
           <nav className={classes.drawer}>
             <Drawer
               className={classes.drawer}
-              variant="persistent"
+              variant={isWidthDown("md", this.props.width) ? "temporary" : "persistent"}
+              onClose={setMenuOpen.toggle}
               anchor="left"
               open={isOpen}
               classes={{
