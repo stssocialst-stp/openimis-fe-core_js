@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { IconButton, Menu, MenuItem, ListItemIcon, Divider, Typography } from "@material-ui/core";
+import { Avatar, IconButton, Menu, MenuItem, ListItemIcon, Divider, Typography } from "@material-ui/core";
 import {
   AccountCircle,
   Person as PersonIcon,
@@ -8,9 +8,22 @@ import {
   ExitToApp as LogoutIcon,
 } from "@material-ui/icons";
 import withHistory from "../helpers/history";
+import { useAuthentication } from "../helpers/hooks";
+
+const getInitials = (user) => {
+  if (!user) return "AD";
+  const first = (user.firstName || user.lastName || user.username || "A").trim();
+  const last = (user.lastName || "").trim();
+  if (user.firstName && last) {
+    return `${user.firstName[0]}${last[0]}`.toUpperCase();
+  }
+  return first.slice(0, 2).toUpperCase();
+};
 
 const UserMenu = ({ history, onLogout }) => {
   const [anchorEl, setAnchorEl] = useState(null);
+  const auth = useAuthentication();
+  const initials = getInitials(auth?.user);
 
   const handleClose = () => setAnchorEl(null);
 
@@ -21,8 +34,25 @@ const UserMenu = ({ history, onLogout }) => {
 
   return (
     <>
-      <IconButton color="inherit" aria-label="Menu do utilizador" onClick={(e) => setAnchorEl(e.currentTarget)}>
-        <AccountCircle />
+      <IconButton
+        color="inherit"
+        aria-label="Menu do utilizador"
+        onClick={(e) => setAnchorEl(e.currentTarget)}
+        style={{ padding: 4 }}
+      >
+        <Avatar
+          style={{
+            width: 32,
+            height: 32,
+            fontSize: "0.8rem",
+            fontWeight: 600,
+            backgroundColor: "rgba(255, 255, 255, 0.16)",
+            color: "#ffffff",
+            border: "1px solid rgba(255, 255, 255, 0.25)",
+          }}
+        >
+          {initials}
+        </Avatar>
       </IconButton>
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
         <MenuItem onClick={() => go("/profile/myProfile")}>

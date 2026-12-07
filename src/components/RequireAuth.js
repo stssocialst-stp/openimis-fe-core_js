@@ -111,7 +111,8 @@ const useStyles = makeStyles((theme) => ({
   },
   drawerPaper: {
     width: theme.menu.drawer.width,
-    backgroundColor: theme.menu.drawer.backgroundColor
+    backgroundColor: theme.menu.drawer.backgroundColor,
+    borderRight: "1px solid rgba(255, 255, 255, 0.1)",
   },
   content: {
     flexGrow: 1,
@@ -189,7 +190,8 @@ const useStyles = makeStyles((theme) => ({
   },
   drawerPaper: {
     width: theme.menu.drawer.width,
-    backgroundColor: theme.menu.drawer.backgroundColor
+    backgroundColor: theme.menu.drawer.backgroundColor,
+    borderRight: "1px solid rgba(255, 255, 255, 0.1)",
   },
   drawerContainer: {
     overflow: 'auto',
@@ -216,6 +218,7 @@ const RequireAuth = (props) => {
     ...others
   } = props;  const isMobile = ["xs", "sm", "md"].includes(props.width);
   const [isOpen, setOpen] = useBoolean();
+  const [sidebarOpen, setSidebarOpen] = useBoolean(true);
   const [isDrawerOpen, setDrawerOpen] = useBoolean();
   const theme = useTheme();
   const classes = useStyles();
@@ -294,18 +297,27 @@ const RequireAuth = (props) => {
       <AppBar
         position="fixed"
         className={clsx({
-          [classes.appBarShift]: !isMobile,
+          [classes.appBarShift]: !isMobile && sidebarOpen,
           [classes.appBar]: showJournalSidebar,
         })}
       >
         <Toolbar style={{ minHeight: 56, height: 56 }}>
           <IconButton
             color="inherit"
-            onClick={setOpen.toggle}
-            className={clsx(classes.menuButton, isAppBarMenu && classes.autoHideMenuButton, isOpen && classes.hide)}
+            onClick={isMobile ? setOpen.toggle : setSidebarOpen.toggle}
+            className={clsx(classes.menuButton, isAppBarMenu && classes.autoHideMenuButton)}
+            aria-label="Alternar barra lateral"
           >
             <MenuIcon />
           </IconButton>
+          <Typography variant="subtitle1" noWrap style={{ fontWeight: 500, color: "rgba(255,255,255,0.92)", marginLeft: 4 }}>
+            {(() => {
+              const p = history?.location?.pathname || "/";
+              if (p === "/" || p === "/home") return "Início";
+              const seg = p.split("/").filter(Boolean).pop() || "Início";
+              return seg.charAt(0).toUpperCase() + seg.slice(1).replace(/([A-Z])/g, " $1");
+            })()}
+          </Typography>
           <Button className={classes.appName} onClick={(e) => history.push("/")}>
             {isAppBarMenu && (
               <Hidden smDown implementation="css">
@@ -346,25 +358,26 @@ const RequireAuth = (props) => {
               labelPlacement="start"
             />
           )}
-          <GlobalSearchDialog />
-          <LanguageQuickPicker />
-          <UserMenu onLogout={props.logout} />
-          <Contributions
-            contributionKey={ECONOMIC_UNIT_BUTTON_CONTRIBUTION_KEY}
-            onEconomicDialogOpen={onEconomicDialogOpen}
-          />
-          <LogoutButton />
-          <Help />
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <GlobalSearchDialog />
+            <LanguageQuickPicker />
+            <UserMenu onLogout={props.logout} />
+            <Contributions
+              contributionKey={ECONOMIC_UNIT_BUTTON_CONTRIBUTION_KEY}
+              onEconomicDialogOpen={onEconomicDialogOpen}
+            />
+            <Help />
+          </div>
         </Toolbar>
       </AppBar>
-      {(!isMobile || isOpen) && (
+      {(!isMobile ? sidebarOpen : isOpen) && (
         <nav className={classes.drawer}>
           <Drawer
             className={classes.drawer}
             variant={isMobile ? "temporary" : "permanent"}
             onClose={setOpen.off}
             anchor="left"
-            open={isMobile ? isOpen : true}
+            open={isMobile ? isOpen : sidebarOpen}
             classes={{
               paper: classes.drawerPaper,
             }}
@@ -377,7 +390,7 @@ const RequireAuth = (props) => {
       <div className={classes.toolbar} />
       <main
         className={clsx({
-          [classes.contentShiftLeftSideMenu]: !isMobile,
+          [classes.contentShiftLeftSideMenu]: !isMobile && sidebarOpen,
           [classes.jrnlContentShift]: isDrawerOpen,
           [classes.content]: showJournalSidebar,
         })}
