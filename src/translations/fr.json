@@ -14,5 +14,8 @@
   "core.ForgotPasswordPage.backToLogin": "← Retour à la connexion",
   "core.ForgotPasswordPage.brandSubtitle": "Système National d'Information de la Protection Sociale",
   "core.ForgotPasswordPage.brandDescription": "Plateforme intégrée pour la gestion des programmes sociaux, des paiements, des ménages et du suivi.",
-  "core.header.journal": "Journal d'activités"
+  "core.header.journal": "Journal d'activités",
+  "core.header.globalSearch": "Recherche globale",
+  "core.header.language": "Langue",
+  "core.menu.searchPlaceholder": "Rechercher dans le menu..."
 }
