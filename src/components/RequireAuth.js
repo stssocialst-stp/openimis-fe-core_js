@@ -369,9 +369,7 @@ const RequireAuth = (props) => {
               paper: classes.drawerPaper,
             }}
           >
-            <MainMenuBar {...others} menuVariant="Drawer" contributionKey={MAIN_MENU_CONTRIBUTION_KEY}>
-              <Divider />
-            </MainMenuBar>
+            <MainMenuBar {...others} menuVariant="Drawer" contributionKey={MAIN_MENU_CONTRIBUTION_KEY} />
           </Drawer>
         </nav>
       )}
