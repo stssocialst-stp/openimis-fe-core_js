@@ -22,6 +22,9 @@ import MenuIcon from "@material-ui/icons/Menu";
 import Contributions from "./generics/Contributions";
 import FormattedMessage from "./generics/FormattedMessage";
 import MainMenuBar from "./MainMenuBar";
+import { useSelector } from "react-redux";
+import HistoryIcon from "@material-ui/icons/History";
+import Badge from "@material-ui/core/Badge";
 import JournalDrawer from "./JournalDrawer";
 import { useBoolean, useAuthentication } from "../helpers/hooks";
 import LanguageQuickPicker from "../pickers/LanguageQuickPicker";
@@ -202,7 +205,6 @@ const useStyles = makeStyles((theme) => ({
       duration: theme.transitions.duration.enteringScreen,
     }),
     marginLeft: theme.menu.drawer.width,
-    marginRight: theme.jrnlDrawer.close.width
   },
 }));
 
@@ -219,7 +221,10 @@ const RequireAuth = (props) => {
   } = props;  const isMobile = ["xs", "sm", "md"].includes(props.width);
   const [isOpen, setOpen] = useBoolean();
   const [sidebarOpen, setSidebarOpen] = useBoolean(true);
-  const [isDrawerOpen, setDrawerOpen] = useBoolean();
+  const [journalOpen, setJournalOpen] = useBoolean();
+  const hasPendingMutations = useSelector((state) =>
+    (state.core?.mutations || []).some((m) => m.status === 0 || m.status === "0" || m.status === "PENDING"),
+  );
   const theme = useTheme();
   const classes = useStyles();
   const history = useHistory();
@@ -282,7 +287,7 @@ const RequireAuth = (props) => {
               </MainMenuBar>
             <div/>
             </Drawer>  
-          <JournalDrawer open={isDrawerOpen} handleDrawer={setDrawerOpen.toggle} />
+          <JournalDrawer open={journalOpen} handleDrawer={setJournalOpen.toggle} />
       <main
         className={classes.contentShiftLeftSideMenu}
       >
@@ -298,7 +303,6 @@ const RequireAuth = (props) => {
         position="fixed"
         className={clsx({
           [classes.appBarShift]: !isMobile && sidebarOpen,
-          [classes.appBar]: showJournalSidebar,
         })}
       >
         <Toolbar style={{ minHeight: 56, height: 56 }}>
@@ -360,6 +364,15 @@ const RequireAuth = (props) => {
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <GlobalSearchDialog />
+            {showJournalSidebar && (
+              <Tooltip title={formatMessage("core.header.journal")}>
+                <IconButton color="inherit" onClick={setJournalOpen.toggle} aria-label={formatMessage("core.header.journal")}>
+                  <Badge color="secondary" variant="dot" invisible={!hasPendingMutations}>
+                    <HistoryIcon />
+                  </Badge>
+                </IconButton>
+              </Tooltip>
+            )}
             <LanguageQuickPicker />
             <UserMenu onLogout={props.logout} />
             <Contributions
@@ -391,8 +404,6 @@ const RequireAuth = (props) => {
       <main
         className={clsx({
           [classes.contentShiftLeftSideMenu]: !isMobile && sidebarOpen,
-          [classes.jrnlContentShift]: isDrawerOpen,
-          [classes.content]: showJournalSidebar,
         })}
       >
         {children}
