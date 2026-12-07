@@ -69,9 +69,17 @@ const UserMenu = ({ history, onLogout }) => {
         </MenuItem>
         <Divider />
         <MenuItem
-          onClick={() => {
+          onClick={async () => {
             handleClose();
-            if (onLogout) onLogout();
+            try {
+              if (auth?.logout) {
+                await auth.logout();
+              } else if (onLogout) {
+                await onLogout();
+              }
+            } finally {
+              if (history) history.push("/login");
+            }
           }}
           style={{ color: "#DC2626" }}
         >
